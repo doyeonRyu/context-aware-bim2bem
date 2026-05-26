@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="dashboard-title">
+        <p class="title-kicker">LLM Dashboard</p>
+        <h1>Building Context Assistant</h1>
+      </header>
+
+      <section class="dashboard-frame">
+        <div class="dashboard-grid">
+          <main class="main-canvas">
+            <div class="canvas-header">
+              <div>
+                <h2>대화형 지식 조회</h2>
+                <p>현재 연결된 TTL과 SQLite DB를 기준으로 건물 컨텍스트를 질의하는 화면</p>
+              </div>
+            </div>
+
+            <div class="canvas-body">
+              <section class="chat-log" id="chat-log"></section>
+
+              <form class="composer" id="composer">
+                <div class="composer-top">
+                  <label for="prompt">질문 입력</label>
+                  <span class="composer-hint">Ontology, DB, 결과 경로를 함께 조회</span>
+                </div>
+                <div class="composer-shell">
+                  <textarea
+                    id="prompt"
+                    name="prompt"
+                    rows="4"
+                    placeholder="예: baseline과 framework_context의 에너지 소비량 비교해줘"
+                  ></textarea>
+                  <button class="send-button inline" form="composer" type="submit">Send</button>
+                </div>
+              </form>
+            </div>
+          </main>
+
+          <aside class="side-rail">
+            <section class="connection-block">
+              <div class="connection-copy">
+                <span class="card-label">Connected Sources</span>
+                <h3>지식 소스</h3>
+                <p>
+                  메인 ontology: <strong>testbuilding_brick_extension.ttl</strong>
+                  SQLite DB: <strong>building_context.db</strong>
+                </p>
+              </div>
+              <div class="connection-evidence">
+                <span>TTL: TestBuilding Graph</span>
+                <span>DB: SQLite Warehouse</span>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sb: <urn:ontology:testbuilding#> .
+
+sb:IntegratedOntology a owl:Ontology ;
+    rdfs:label "Integrated Building Context Ontology"@en ;
+    rdfs:comment "Top-level ontology that combines Brick, BOT, IBE, and BEM modules."@en ;
+    owl:imports <https://brickschema.org/schema/Brick> ,
+        <https://w3id.org/bot> ,
+        <urn:ontology:ibe> ,
+        <urn:ontology:bem> .

@@ -1,0 +1,181 @@
+@prefix bot: <https://w3id.org/bot#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ibe: <urn:ontology:ibe#> .
+
+ibe:Ontology a owl:Ontology ;
+    rdfs:label "IBE Ontology"@en ;
+    rdfs:comment "Ontology module for surrounding context, geometry, optical properties, and weather location."@en ;
+    owl:imports <https://w3id.org/bot> .
+
+ibe:ContextElement a owl:Class ;
+    rdfs:label "Context Element"@en ;
+    rdfs:comment "A surrounding element outside the target building that influences radiation, shading, or boundary conditions."@en .
+
+ibe:ContextSurface a owl:Class ;
+    rdfs:subClassOf ibe:ContextElement,
+        bot:Element ;
+    rdfs:label "Context Surface"@en .
+
+ibe:ContextBuilding a owl:Class ;
+    rdfs:subClassOf ibe:ContextElement,
+        bot:Building ;
+    rdfs:label "Context Building"@en .
+
+ibe:OpeningElement a owl:Class ;
+    rdfs:subClassOf ibe:ContextElement ;
+    rdfs:label "Opening Element"@en ;
+    rdfs:comment "Optional opening metadata for a context surface, such as a window or door."@en .
+
+ibe:MaterialOpticalProfile a owl:Class ;
+    rdfs:label "Material Optical Profile"@en .
+
+ibe:GeometricProfile a owl:Class ;
+    rdfs:label "Geometric Profile"@en .
+
+ibe:WeatherLocation a owl:Class ;
+    rdfs:label "Weather Location"@en .
+
+ibe:hasContextElement a owl:ObjectProperty ;
+    rdfs:domain bot:Site ;
+    rdfs:range ibe:ContextElement ;
+    rdfs:label "has context element"@en .
+
+ibe:hasGeometry a owl:ObjectProperty ;
+    rdfs:domain ibe:ContextElement ;
+    rdfs:range ibe:GeometricProfile ;
+    rdfs:label "has geometry"@en .
+
+ibe:hasOpticalProfile a owl:ObjectProperty ;
+    rdfs:domain ibe:ContextSurface ;
+    rdfs:range ibe:MaterialOpticalProfile ;
+    rdfs:label "has optical profile"@en .
+
+ibe:hasOpeningElement a owl:ObjectProperty ;
+    rdfs:domain ibe:ContextSurface ;
+    rdfs:range ibe:OpeningElement ;
+    rdfs:label "has opening element"@en .
+
+ibe:hasWeatherLocation a owl:ObjectProperty ;
+    rdfs:domain bot:Site ;
+    rdfs:range ibe:WeatherLocation ;
+    rdfs:label "has weather location"@en .
+
+ibe:affectsBuilding a owl:ObjectProperty ;
+    rdfs:domain ibe:ContextElement ;
+    rdfs:range bot:Building ;
+    rdfs:label "affects building"@en .
+
+ibe:hostSurface a owl:ObjectProperty ;
+    rdfs:domain ibe:OpeningElement ;
+    rdfs:range ibe:ContextSurface ;
+    rdfs:label "host surface"@en .
+
+ibe:contextCategory a owl:DatatypeProperty ;
+    rdfs:domain ibe:ContextElement ;
+    rdfs:range xsd:string ;
+    rdfs:label "context category"@en .
+
+ibe:surfaceRole a owl:DatatypeProperty ;
+    rdfs:domain ibe:ContextSurface ;
+    rdfs:range xsd:string ;
+    rdfs:label "surface role"@en .
+
+ibe:openingType a owl:DatatypeProperty ;
+    rdfs:domain ibe:OpeningElement ;
+    rdfs:range xsd:string ;
+    rdfs:label "opening type"@en .
+
+ibe:stableId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "stable id"@en .
+
+ibe:sourceSystem a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source system"@en .
+
+ibe:coordinateSystem a owl:DatatypeProperty ;
+    rdfs:domain ibe:GeometricProfile ;
+    rdfs:range xsd:string ;
+    rdfs:label "coordinate system"@en .
+
+ibe:vertexCoordinates a owl:DatatypeProperty ;
+    rdfs:domain ibe:GeometricProfile ;
+    rdfs:range xsd:string ;
+    rdfs:label "vertex coordinates"@en .
+
+ibe:normalVector a owl:DatatypeProperty ;
+    rdfs:domain ibe:GeometricProfile ;
+    rdfs:range xsd:string ;
+    rdfs:label "normal vector"@en .
+
+ibe:grossArea a owl:DatatypeProperty ;
+    rdfs:domain ibe:GeometricProfile ;
+    rdfs:range xsd:double ;
+    rdfs:label "gross area"@en .
+
+ibe:units a owl:DatatypeProperty ;
+    rdfs:domain ibe:GeometricProfile ;
+    rdfs:range xsd:string ;
+    rdfs:label "units"@en .
+
+ibe:materialName a owl:DatatypeProperty ;
+    rdfs:domain ibe:MaterialOpticalProfile ;
+    rdfs:range xsd:string ;
+    rdfs:label "material name"@en .
+
+ibe:solarReflectance a owl:DatatypeProperty ;
+    rdfs:domain ibe:MaterialOpticalProfile ;
+    rdfs:range xsd:double ;
+    rdfs:label "solar reflectance"@en .
+
+ibe:visibleReflectance a owl:DatatypeProperty ;
+    rdfs:domain ibe:MaterialOpticalProfile ;
+    rdfs:range xsd:double ;
+    rdfs:label "visible reflectance"@en .
+
+ibe:thermalAbsorptance a owl:DatatypeProperty ;
+    rdfs:domain ibe:MaterialOpticalProfile ;
+    rdfs:range xsd:double ;
+    rdfs:label "thermal absorptance"@en .
+
+ibe:transmittance a owl:DatatypeProperty ;
+    rdfs:domain ibe:MaterialOpticalProfile ;
+    rdfs:range xsd:double ;
+    rdfs:label "transmittance"@en .
+
+ibe:latitude a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:double ;
+    rdfs:label "latitude"@en .
+
+ibe:longitude a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:double ;
+    rdfs:label "longitude"@en .
+
+ibe:elevation a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:double ;
+    rdfs:label "elevation"@en .
+
+ibe:timeZone a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:string ;
+    rdfs:label "time zone"@en .
+
+ibe:cityName a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:string ;
+    rdfs:label "city name"@en .
+
+ibe:countryName a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:string ;
+    rdfs:label "country name"@en .
+
+ibe:epwFilePath a owl:DatatypeProperty ;
+    rdfs:domain ibe:WeatherLocation ;
+    rdfs:range xsd:string ;
+    rdfs:label "epw file path"@en .

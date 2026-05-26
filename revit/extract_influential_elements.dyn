@@ -1,0 +1,2721 @@
+{
+  "Uuid": "30575a00-f264-4f6a-b0f1-14ccb88308ef",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "extract_surronding_buildings",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057c90"
+      ],
+      "Id": "e785bae659844a548ef88fd219cd5936",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8007aebed9944f47a47747a3c37bc276",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057398"
+      ],
+      "Id": "559d284a61a64eaab175adbdaf8674ea",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "00bf009524f54194af8cfe93e83190fe",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "d71ba9f8e8624cf0ae7ae0a88957b48f",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "60ec73fe03cf457092a992b985b65dd1",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 37.5
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "1386c3054f68472e8dba3a59623b0886",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "02d6e89bfb2d4dcfa440335123c67984",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 10.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "e010ce9514f745bb9fa09087df46677c",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2a1960f22460427e8e9889d24f3ceedb",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 60.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "dc379a049ef44312868de7c408bf6ed4",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a9a0f8b7f57e465eb59f6594820b733a",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 1.0
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\r\n\"\"\"\r\nDynamo Python Script v3\r\n=======================\r\n입력 레이아웃 (숫자 앞, 가변 리스트는 마지막):\r\n  IN[0]  target 건물 Group           (Element, 단일)\r\n  IN[1]  latitude (deg)              default 37.5  (Seoul)\r\n  IN[2]  alpha_min (deg)             default 10.0\r\n  IN[3]  north_half (deg)            default 60.0\r\n  IN[4]  target_min_open (m)         default 1.0\r\n  IN[5]  True-North 회전 (deg, CCW)   None 이면 ProjectLocation에서 자동\r\n  IN[6]  주변 건물 Group 리스트       (Element[], 동별 1 Group)\r\n\r\n출력:\r\n  OUT[0]  PASS  건물 Element 리스트\r\n  OUT[1]  EXCLUDED 건물 Element 리스트\r\n  OUT[2]  보고서 (헤더 포함)\r\n  OUT[3]  사용된 True-North 회전각 (deg)\r\n\"\"\"\r\n\r\nimport clr, math, sys\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\n\r\nclr.AddReference(\"RevitNodes\")\r\nimport Revit\r\nclr.ImportExtensions(Revit.Elements)\r\nclr.ImportExtensions(Revit.GeometryConversion)\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import XYZ\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# ---------- Revit 2024+ API 호환 ----------\r\ndef eid_int(elem_id):\r\n    try:\r\n        return elem_id.Value           # Revit 2024+\r\n    except AttributeError:\r\n        return elem_id.IntegerValue    # Revit 2023 이하\r\n\r\n# ---------- 입력 안전 파싱 ----------\r\ndef _arg(i, default):\r\n    try:\r\n        v = IN[i]\r\n        return default if v is None else v\r\n    except Exception:\r\n        return default\r\n\r\ntarget_elem        = UnwrapElement(IN[0])\r\nlatitude_deg       = float(_arg(1, 37.5))\r\nsun_alt_min_deg    = float(_arg(2, 10.0))\r\nnorth_half_deg     = float(_arg(3, 60.0))\r\ntarget_min_open_m  = float(_arg(4, 1.0))\r\nuser_tn_rot        = _arg(5, None)\r\n\r\nneighbors_raw      = IN[6] if isinstance(IN[6], list) else [IN[6]]\r\nneighbors_unwrap   = [UnwrapElement(e) for e in neighbors_raw]\r\n\r\n# ---------- 단위 변환 (Revit 내부 = ft) ----------\r\nFT_PER_M = 3.28083989501312\r\ndef ft_to_m(x): return x / FT_PER_M\r\ndef m_to_ft(x): return x * FT_PER_M\r\ntarget_min_open_ft = m_to_ft(target_min_open_m)\r\n\r\n# ---------- True-North 자동 추출 ----------\r\ndef get_true_north_rot_deg():\r\n    try:\r\n        pl = doc.ActiveProjectLocation\r\n        try:\r\n            pp = pl.GetProjectPosition(XYZ(0, 0, 0))\r\n            return math.degrees(pp.Angle)\r\n        except Exception:\r\n            pass\r\n        try:\r\n            t = pl.GetTotalTransform()\r\n            return math.degrees(math.atan2(t.BasisX.Y, t.BasisX.X))\r\n        except Exception:\r\n            pass\r\n    except Exception:\r\n        pass\r\n    return 0.0\r\n\r\ntrue_north_rot_deg = float(user_tn_rot) if user_tn_rot is not None else get_true_north_rot_deg()\r\n\r\n# ---------- BBox ----------\r\ndef get_bbox(elem):\r\n    bb = elem.get_BoundingBox(None)\r\n    if bb is None:\r\n        return None\r\n    return {\r\n        \"cx\":    (bb.Min.X + bb.Max.X) * 0.5,\r\n        \"cy\":    (bb.Min.Y + bb.Max.Y) * 0.5,\r\n        \"z_min\": bb.Min.Z,\r\n        \"z_max\": bb.Max.Z,\r\n        \"height\": bb.Max.Z - bb.Min.Z,\r\n    }\r\n\r\n# ---------- 기하 헬퍼 ----------\r\ndef rotate_to_tn(dx, dy, rot_deg):\r\n    a = math.radians(-rot_deg)\r\n    c, s = math.cos(a), math.sin(a)\r\n    return dx*c - dy*s, dx*s + dy*c\r\n\r\ndef compass_az(dx, dy):\r\n    return (math.degrees(math.atan2(dx, dy)) + 360.0) % 360.0\r\n\r\ndef in_north_zone(az_deg, half):\r\n    diff = ((az_deg + 180.0) % 360.0) - 180.0\r\n    return abs(diff) <= half\r\n\r\n# ---------- 본 처리 ----------\r\ntgt = get_bbox(target_elem)\r\nif tgt is None:\r\n    OUT = [\"ERROR: target에 BoundingBox가 없습니다.\", [], [], true_north_rot_deg]\r\n    sys.exit()\r\n\r\ntan_alpha = math.tan(math.radians(sun_alt_min_deg))\r\nif tan_alpha <= 1e-9:\r\n    tan_alpha = 1e-9\r\n\r\npassed, excluded = [], []\r\nreport = [[\"ElementId\", \"Status\", \"Reason\",\r\n           \"Dist(m)\", \"Dmax(m)\", \"Az(deg)\", \"Hneighbor(m)\"]]\r\n\r\nfor raw, nb_el in zip(neighbors_raw, neighbors_unwrap):\r\n    nb = get_bbox(nb_el)\r\n    if nb is None:\r\n        excluded.append(raw)\r\n        report.append([eid_int(nb_el.Id), \"EXCLUDED\",\r\n                       \"no_bbox\", \"-\", \"-\", \"-\", \"-\"])\r\n        continue\r\n\r\n    dx_ft = nb[\"cx\"] - tgt[\"cx\"]\r\n    dy_ft = nb[\"cy\"] - tgt[\"cy\"]\r\n    dx_tn, dy_tn = rotate_to_tn(dx_ft, dy_ft, true_north_rot_deg)\r\n    dist_ft  = math.sqrt(dx_tn*dx_tn + dy_tn*dy_tn)\r\n    az_deg   = compass_az(dx_tn, dy_tn)\r\n    d_max_ft = nb[\"height\"] / tan_alpha\r\n\r\n    fail_A1 = dist_ft > d_max_ft\r\n    fail_A2 = in_north_zone(az_deg, north_half_deg)\r\n    fail_A3 = nb[\"z_max\"] < (tgt[\"z_min\"] + target_min_open_ft)\r\n\r\n    reasons = []\r\n    if fail_A1: reasons.append(\"A1\")\r\n    if fail_A2: reasons.append(\"A2\")\r\n    if fail_A3: reasons.append(\"A3\")\r\n\r\n    report.append([\r\n        eid_int(nb_el.Id),\r\n        \"EXCLUDED\" if reasons else \"PASS\",\r\n        \"+\".join(reasons) if reasons else \"-\",\r\n        round(ft_to_m(dist_ft), 2),\r\n        round(ft_to_m(d_max_ft), 2),\r\n        round(az_deg, 1),\r\n        round(ft_to_m(nb[\"height\"]), 2),\r\n    ])\r\n\r\n    if reasons:\r\n        excluded.append(raw)\r\n    else:\r\n        passed.append(raw)\r\n\r\nOUT = [passed, excluded, report, round(true_north_rot_deg, 3)]",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "078abd1f42fc4ec0bcdfe8508c6ae04a",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "3b3643d5d8134d3ba245447b7b4a2890",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6887a15eabd248eab105ddfa0a3796f0",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "630943df84b849019501db0e06ecc761",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fc91c1c6c55f4987bd6843317f3032ab",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0d3564bcef7d4e15b29df779f5b6b3c9",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "5ca7844ba7b24b2f92d2cdcfd5e9e7c8",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8f2d7d07c4a146f08d5e815884493c69",
+          "Name": "IN[6]",
+          "Description": "Input #6",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "1b5ca746b59b43f899655912f9c47c36",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-0005739a"
+      ],
+      "Id": "66c7e0fc612142619cbf9ebc58a14fa3",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3eb58b7db61046469c1345ce463f3e20",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057399"
+      ],
+      "Id": "d41bb8d8f4974ce28e38d62de4e4d203",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a63ef462c52140eb825223c3ab531e51",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-0005739b"
+      ],
+      "Id": "5adc71f0839d4b2b9edda3c90e6422ba",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "84faf2c939634ada928ea1ca2a3e46bd",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "3d7cba3481b1450e89d0d293018a336c",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "87a11cbc7fba477eb6b808a81216afbd",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "441276e63cfb4316be784d7f156c8878",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 0)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[0];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "73928a80858d445cb181bc7305cb4688",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "d594f6e4aa5c4de48d3b139a3c9adf0c",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "cc151fac80f140ad810d516849900433",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 1)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[1];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "de6fb7c733dd481aa9c7766bc205e58c",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "5ee0c845611f466a8451284f2cd480fa",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "2000889811d74938b5d644ff381294c1",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 3)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[3];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "af975e87fd2a4630b4c05e64484869a4",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "056d0ba3ff724137b36809ffdf0193ad",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e33f634efd2b4a9591e301356ecfc2e1",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 2)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[2];"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.CreateList, CoreNodeModels",
+      "VariableInputPorts": true,
+      "Id": "8558d01cdec34df0b35852b95685419c",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "e599dfe2a6f4428484f633aede657999",
+          "Name": "item0",
+          "Description": "Item Index #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6e70b9039d0c472eab0bedd26ef96605",
+          "Name": "item1",
+          "Description": "Item Index #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d3d6d995bc19480ba94e4809582812bb",
+          "Name": "item2",
+          "Description": "Item Index #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "18301885bf5546d4860bc7a4ecc6565d",
+          "Name": "item3",
+          "Description": "Item Index #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "3d78ae00edb245efa28896c0ce605b6c",
+          "Name": "item4",
+          "Description": "Item Index #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "365a473a320640ec98c4b27f15b729eb",
+          "Name": "item5",
+          "Description": "Item Index #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "27781a5449284b6dbcbaaa9b7a4a1a1a",
+          "Name": "list",
+          "Description": "A list (type: var[]..[])",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Makes a new list from the given inputs"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\r\n\"\"\"\r\nDynamo Python Script — Step B (B1: 상호 차폐)\r\n=============================================\r\nStep A의 통과 후보(passed) 중에서, 다른 주변 건물에 의해 가려져\r\n실질적 영향이 무효화되는 동을 더 걸러냅니다.\r\n\r\n방법: target 표면 ↔ 후보 표면 간 N×N ray casting,\r\n       다른 동들의 BBox와 교차 검사,\r\n       가시 비율 (= 비차폐 ray / 전체 ray) 임계값 비교.\r\n\r\n입력:\r\n  IN[0]  target Group                       (Element)\r\n  IN[1]  Step A 통과 후보 (passed neighbors) (Element[])\r\n  IN[2]  N (face당 N×N samples)              default 3   -> 면당 9점\r\n  IN[3]  visibility threshold                default 0.10 (10%)\r\n  IN[4]  추가 blocker 요소                   (Element[], optional)\r\n         -> A2/A3로 떨어졌지만 차폐엔 기여하는 동을 추가 공급할 때 사용\r\n\r\n출력:\r\n  OUT[0]  Step B 통과 (visibility >= threshold)\r\n  OUT[1]  차폐 제외 (visibility < threshold)\r\n  OUT[2]  보고서 (헤더 포함)\r\n  OUT[3]  비차폐(통과) ray  Line 리스트  [시각화용 - 초록]\r\n  OUT[4]  차폐(블록) ray   Line 리스트  [시각화용 - 빨강]\r\n\"\"\"\r\n\r\nimport clr, math, sys\r\n\r\nclr.AddReference('ProtoGeometry')\r\nfrom Autodesk.DesignScript.Geometry import Point, Line, Cuboid\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\n\r\nclr.AddReference(\"RevitNodes\")\r\nimport Revit\r\nclr.ImportExtensions(Revit.Elements)\r\nclr.ImportExtensions(Revit.GeometryConversion)\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import XYZ\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# ---------- 호환 / 유틸 ----------\r\ndef eid_int(eid):\r\n    try:    return eid.Value\r\n    except AttributeError:  return eid.IntegerValue\r\n\r\ndef _arg(i, default):\r\n    try:\r\n        v = IN[i]\r\n        return default if v is None else v\r\n    except Exception:\r\n        return default\r\n\r\ndef as_list(x):\r\n    if x is None: return []\r\n    return x if isinstance(x, list) else [x]\r\n\r\n# ---------- 입력 ----------\r\ntarget_dyn         = IN[0]\r\ntarget_elem        = UnwrapElement(IN[0])\r\ncandidates_dyn     = as_list(IN[1])\r\ncandidates_uw      = [UnwrapElement(e) for e in candidates_dyn]\r\nN_grid             = int(_arg(2, 3))\r\nvis_threshold      = float(_arg(3, 0.10))\r\nextra_blockers_dyn = as_list(_arg(4, []))\r\nextra_blockers_uw  = [UnwrapElement(e) for e in extra_blockers_dyn]\r\n\r\n# ---------- BBox 가져오기 (Revit API, ft 단위) ----------\r\ndef get_bbxyz(elem):\r\n    return elem.get_BoundingBox(None)\r\n\r\ntarget_bb = get_bbxyz(target_elem)\r\nif target_bb is None:\r\n    OUT = [\"ERROR: target BBox 없음\", [], [], [], []]\r\n    sys.exit()\r\n\r\n# ---------- BBox -> Dynamo Cuboid ----------\r\nEPS_FT = 0.01  # 약 3mm 오프셋 (자기 자신 교차 방지)\r\n\r\ndef bbox_to_cuboid(bb):\r\n    p1 = XYZ(bb.Min.X, bb.Min.Y, bb.Min.Z).ToPoint()\r\n    p2 = XYZ(bb.Max.X, bb.Max.Y, bb.Max.Z).ToPoint()\r\n    return Cuboid.ByCorners(p1, p2)\r\n\r\ntarget_cuboid = bbox_to_cuboid(target_bb)\r\n\r\ncandidate_data = []  # (raw_dyn, unwrapped, bb, cuboid, id_int)\r\nfor raw, uw in zip(candidates_dyn, candidates_uw):\r\n    bb = get_bbxyz(uw)\r\n    if bb is None: continue\r\n    candidate_data.append((raw, uw, bb, bbox_to_cuboid(bb), eid_int(uw.Id)))\r\n\r\nextra_cuboids = []\r\nfor eb in extra_blockers_uw:\r\n    bb = get_bbxyz(eb)\r\n    if bb is not None:\r\n        extra_cuboids.append(bbox_to_cuboid(bb))\r\n\r\n# ---------- 면 결정 (어느 면이 상대를 향하는가) ----------\r\ndef faces_toward(bb_self, bb_other):\r\n    \"\"\"축정렬 BBox 6면 중 상대 방향 성분이 있는 면들의 (axis, sign) 리스트.\"\"\"\r\n    cx_s = (bb_self.Min.X + bb_self.Max.X) * 0.5\r\n    cy_s = (bb_self.Min.Y + bb_self.Max.Y) * 0.5\r\n    cx_o = (bb_other.Min.X + bb_other.Max.X) * 0.5\r\n    cy_o = (bb_other.Min.Y + bb_other.Max.Y) * 0.5\r\n    dx, dy = cx_o - cx_s, cy_o - cy_s\r\n    faces = []\r\n    if abs(dx) > 1e-6: faces.append((0, 1 if dx > 0 else -1))\r\n    if abs(dy) > 1e-6: faces.append((1, 1 if dy > 0 else -1))\r\n    return faces\r\n\r\n# ---------- 면 위 N×N 샘플링 (살짝 외부로 오프셋) ----------\r\ndef sample_face(bb, axis, sign, N):\r\n    mn, mx = bb.Min, bb.Max\r\n    pts = []\r\n    if axis == 0:\r\n        x = (mx.X + EPS_FT) if sign > 0 else (mn.X - EPS_FT)\r\n        ys = [mn.Y + (mx.Y - mn.Y) * (i + 0.5) / N for i in range(N)]\r\n        zs = [mn.Z + (mx.Z - mn.Z) * (j + 0.5) / N for j in range(N)]\r\n        for y in ys:\r\n            for z in zs:\r\n                pts.append(XYZ(x, y, z).ToPoint())\r\n    elif axis == 1:\r\n        y = (mx.Y + EPS_FT) if sign > 0 else (mn.Y - EPS_FT)\r\n        xs = [mn.X + (mx.X - mn.X) * (i + 0.5) / N for i in range(N)]\r\n        zs = [mn.Z + (mx.Z - mn.Z) * (j + 0.5) / N for j in range(N)]\r\n        for x in xs:\r\n            for z in zs:\r\n                pts.append(XYZ(x, y, z).ToPoint())\r\n    return pts\r\n\r\n# ---------- 교차 검사 ----------\r\ndef blocked_by_any(line, blocker_cuboids):\r\n    for cub in blocker_cuboids:\r\n        try:\r\n            if cub.DoesIntersect(line):\r\n                return True\r\n        except Exception:\r\n            pass\r\n    return False\r\n\r\n# ---------- 메인 루프 ----------\r\npassed, excluded = [], []\r\nreport = [[\"ElementId\", \"Status\", \"Visibility(%)\", \"RaysClear\", \"RaysTotal\", \"Note\"]]\r\nclear_lines, blocked_lines = [], []\r\n\r\nfor raw, uw, bb_c, cub_c, id_c in candidate_data:\r\n\r\n    # target / 후보 양쪽 마주보는 면 결정\r\n    target_faces = faces_toward(target_bb, bb_c)\r\n    cand_faces   = faces_toward(bb_c, target_bb)\r\n\r\n    # 동일 좌표 등 비정상 케이스\r\n    if not target_faces or not cand_faces:\r\n        passed.append(raw)\r\n        report.append([id_c, \"PASS\", \"-\", \"-\", \"-\", \"skipped (collinear/coincident)\"])\r\n        continue\r\n\r\n    # 샘플 포인트 생성\r\n    tgt_pts = []\r\n    for ax, sg in target_faces:\r\n        tgt_pts.extend(sample_face(target_bb, ax, sg, N_grid))\r\n    cand_pts = []\r\n    for ax, sg in cand_faces:\r\n        cand_pts.extend(sample_face(bb_c, ax, sg, N_grid))\r\n\r\n    # blocker 목록: 다른 후보 + extra blocker (자기 자신 제외, target도 제외)\r\n    blockers = [cub for (_, _, _, cub, id_o) in candidate_data if id_o != id_c]\r\n    blockers.extend(extra_cuboids)\r\n\r\n    total, clear = 0, 0\r\n    for p in tgt_pts:\r\n        for q in cand_pts:\r\n            try:\r\n                ln = Line.ByStartPointEndPoint(p, q)\r\n            except Exception:\r\n                continue\r\n            total += 1\r\n            if blocked_by_any(ln, blockers):\r\n                blocked_lines.append(ln)\r\n            else:\r\n                clear += 1\r\n                clear_lines.append(ln)\r\n\r\n    visibility = (float(clear) / total) if total > 0 else 0.0\r\n    if visibility < vis_threshold:\r\n        excluded.append(raw)\r\n        report.append([id_c, \"BLOCKED\",\r\n                       round(visibility * 100.0, 1),\r\n                       clear, total, \"-\"])\r\n    else:\r\n        passed.append(raw)\r\n        report.append([id_c, \"PASS\",\r\n                       round(visibility * 100.0, 1),\r\n                       clear, total, \"-\"])\r\n\r\nOUT = [passed, excluded, report, clear_lines, blocked_lines]",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "50d54a53b94a4c7786d02d2963b4fab1",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "f5a0e0cb170e4abfabbdf5351da154f0",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2de82038cf0d49529d6bf364cbb0d7fd",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b365d7117bd1419894015c584daf715e",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "3370185a16b84fadaeaebf18c2043e4b",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b8cc329cd04d4b2389d1209807eb5252",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "36a2de523a244e93b8d4abe53ab9f75e",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "c6d5c1e9ecf14ed8b1687e6c14ea25d1",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "124593dbf5ff4093a9367741e001a330",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 3.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "5752105c31404c08933a4ea483cc45f9",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7e5088b3f1c0475697caf5d6ebc439c7",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 0.1
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "1ea80e1e0df74cc6b25cc05174ba0651",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "7ea7382f98d943e78c66c7809000e430",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6d4b2866fb28464aacf0d81043e51bdc",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 0)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[0];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "af5b23ff82024779bec4cbcf482f365c",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "ef86b3fcc26c4fd9bede8adaafc62641",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "5b705effcfb94e43aa44f830f1f6bb9b",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 1)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[1];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "92cd929fc31f45619e9e84ae65e803ab",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "7bdeb3edf6474e2c89b1aeb787798ea6",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "988c419decab4d878191ce5779094df3",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 2)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[2];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "c11492f837234386a1729d14ce968d25",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "adfa869d88324448a5e155ac7b642788",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "87661b06393142c1b09aa571ed8060ed",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 3)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[3];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "170d94486383494ba4e9ddd875d7227d",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "accce7603edc4092943858e843259303",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "efc1f9e48c0c4c769189a953fad01731",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 4)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[4];"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\r\n\"\"\"\r\nDynamo Python Script — Step 2 v3 (외피 추출, perimeter 엄격화 + 지붕 제거)\r\n============================================================================\r\nv2와의 차이:\r\n  ✓ Perimeter 검사: BBox 모서리 접촉 → BBox CENTER 근접\r\n     - 양쪽 외벽까지 가로지르는 내부 벽이 v2에선 통과했지만 v3에선 제거됨\r\n  ✓ Roofs 기본 미포함 (평지붕 = 분석 영향 무시). IN[5]=True로 다시 포함 가능\r\n\r\n처리 순서 (모두 통과해야 keep):\r\n  1) 카테고리 필터\r\n  2) Geometric perimeter 검사 (CENTER 기반)\r\n  3) Wall: WallType.Function == Exterior(1)\r\n  4) Door/Window: Host가 Exterior Wall (옵션)\r\n\r\n입력:\r\n  IN[0]  건물 Group 리스트                     (Element[])\r\n  IN[1]  keep_mullions                         default True\r\n  IN[2]  filter_doors_windows_by_host          default True\r\n  IN[3]  keep_generic_models                   default False\r\n  IN[4]  perimeter tolerance (m)               default 0.5\r\n                                               - 벽 두께/2 + 여유. 0.3m 벽 → 0.5m 충분\r\n                                               - recessed entrance 있으면 1~2m로\r\n  IN[5]  keep_roofs                            default False    ← NEW\r\n\r\n출력:\r\n  OUT[0]  외피 요소 평탄 리스트\r\n  OUT[1]  외피 요소 (건물별 묶음, List of Lists)\r\n  OUT[2]  보고서 [BldgId, Category, Kept, ByCat, ByPerim, ByFunc, ByHost]\r\n  OUT[3]  버려진 요소 평탄 리스트 (검증용)\r\n\"\"\"\r\n\r\nimport clr\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\n\r\nclr.AddReference(\"RevitNodes\")\r\nimport Revit\r\nclr.ImportExtensions(Revit.Elements)\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import (\r\n    BuiltInCategory,\r\n    BuiltInParameter,\r\n    Group,\r\n)\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# ---------- 호환 / 유틸 ----------\r\ndef eid_int(eid):\r\n    try:\r\n        return eid.Value\r\n    except AttributeError:\r\n        return eid.IntegerValue\r\n\r\ndef _arg(i, default):\r\n    try:\r\n        v = IN[i]\r\n        return default if v is None else v\r\n    except Exception:\r\n        return default\r\n\r\ndef as_list(x):\r\n    if x is None: return []\r\n    return x if isinstance(x, list) else [x]\r\n\r\ndef to_dyn(elem):\r\n    try:\r\n        return elem.ToDSType(True)\r\n    except Exception:\r\n        return elem\r\n\r\n# ---------- 입력 ----------\r\ngroups_in              = as_list(IN[0])\r\ngroups_uw              = [UnwrapElement(g) for g in groups_in]\r\nkeep_mullions          = bool(_arg(1, True))\r\nfilter_dw_by_host      = bool(_arg(2, True))\r\nkeep_generic_models    = bool(_arg(3, False))\r\nperim_tol_m            = float(_arg(4, 0.5))\r\nkeep_roofs             = bool(_arg(5, False))\r\n\r\nFT_PER_M     = 3.28083989501312\r\nperim_tol_ft = perim_tol_m * FT_PER_M\r\n\r\n# ---------- 카테고리 ID ----------\r\nKEEP_BIC = [\r\n    BuiltInCategory.OST_Walls,\r\n    BuiltInCategory.OST_Windows,\r\n    BuiltInCategory.OST_Doors,\r\n    BuiltInCategory.OST_CurtainWallPanels,\r\n]\r\nif keep_mullions:\r\n    KEEP_BIC.append(BuiltInCategory.OST_CurtainWallMullions)\r\nif keep_generic_models:\r\n    KEEP_BIC.append(BuiltInCategory.OST_GenericModel)\r\nif keep_roofs:\r\n    KEEP_BIC.append(BuiltInCategory.OST_Roofs)\r\n\r\nKEEP_CAT_IDS = set(int(bic) for bic in KEEP_BIC)\r\n\r\nWALL_CAT_ID = int(BuiltInCategory.OST_Walls)\r\nDOOR_CAT_ID = int(BuiltInCategory.OST_Doors)\r\nWIN_CAT_ID  = int(BuiltInCategory.OST_Windows)\r\nROOF_CAT_ID = int(BuiltInCategory.OST_Roofs)\r\n\r\n# ---------- 헬퍼 ----------\r\ndef get_cat_id(elem):\r\n    cat = elem.Category\r\n    return None if cat is None else eid_int(cat.Id)\r\n\r\ndef get_cat_name(elem):\r\n    cat = elem.Category\r\n    return cat.Name if cat is not None else \"(none)\"\r\n\r\ndef is_exterior_wall(wall):\r\n    try:\r\n        wt = wall.WallType\r\n        if wt is None: return True\r\n        p = wt.get_Parameter(BuiltInParameter.FUNCTION_PARAM)\r\n        if p is None: return True\r\n        return p.AsInteger() == 1\r\n    except Exception:\r\n        return True\r\n\r\ndef is_hosted_in_exterior_wall(elem):\r\n    try:\r\n        host = elem.Host\r\n        if host is None: return True\r\n        if get_cat_id(host) != WALL_CAT_ID: return True\r\n        return is_exterior_wall(host)\r\n    except Exception:\r\n        return True\r\n\r\ndef get_bbox_dict(elem):\r\n    bb = elem.get_BoundingBox(None)\r\n    if bb is None: return None\r\n    return {\"min_x\": bb.Min.X, \"max_x\": bb.Max.X,\r\n            \"min_y\": bb.Min.Y, \"max_y\": bb.Max.Y,\r\n            \"min_z\": bb.Min.Z, \"max_z\": bb.Max.Z}\r\n\r\ndef is_on_perimeter_strict(elem_bb, bldg_bb, tol):\r\n    \"\"\"\r\n    요소 BBox의 CENTER가 건물 외곽 X 또는 Y 면 근처에 있는지.\r\n    내부 벽이 양쪽 외벽까지 닿아도 중심은 건물 한가운데이므로 제외됨.\r\n    Roofs는 keep_roofs=True여도 이 검사에 의해 자동 탈락 (중심이 footprint 한가운데).\r\n    \"\"\"\r\n    cx = (elem_bb[\"min_x\"] + elem_bb[\"max_x\"]) * 0.5\r\n    cy = (elem_bb[\"min_y\"] + elem_bb[\"max_y\"]) * 0.5\r\n    return (\r\n        abs(cx - bldg_bb[\"min_x\"]) < tol or\r\n        abs(cx - bldg_bb[\"max_x\"]) < tol or\r\n        abs(cy - bldg_bb[\"min_y\"]) < tol or\r\n        abs(cy - bldg_bb[\"max_y\"]) < tol\r\n    )\r\n\r\ndef get_members_recursive(grp_elem, depth=0, max_depth=5):\r\n    if depth > max_depth:\r\n        return []\r\n    if isinstance(grp_elem, Group):\r\n        out = []\r\n        try:\r\n            for mid in grp_elem.GetMemberIds():\r\n                m = doc.GetElement(mid)\r\n                if m is None: continue\r\n                if isinstance(m, Group):\r\n                    out.extend(get_members_recursive(m, depth+1, max_depth))\r\n                else:\r\n                    out.append(m)\r\n        except Exception:\r\n            pass\r\n        return out\r\n    return [grp_elem]\r\n\r\n# ---------- 메인 ----------\r\nflat_envelope = []\r\nper_building  = []\r\ndiscarded     = []\r\nreport = [[\"BldgId\", \"Category\", \"Kept\", \"ByCat\", \"ByPerim\", \"ByFunc\", \"ByHost\"]]\r\n\r\nfor grp in groups_uw:\r\n    grp_id  = eid_int(grp.Id)\r\n    members = get_members_recursive(grp)\r\n\r\n    # 건물 BBox (Group 자체의 BBox)\r\n    grp_bb_raw = grp.get_BoundingBox(None)\r\n    if grp_bb_raw is None:\r\n        bldg_bb = None\r\n    else:\r\n        bldg_bb = {\"min_x\": grp_bb_raw.Min.X, \"max_x\": grp_bb_raw.Max.X,\r\n                   \"min_y\": grp_bb_raw.Min.Y, \"max_y\": grp_bb_raw.Max.Y}\r\n\r\n    cat_counts = {}\r\n    def bump(cat_name, idx):\r\n        if cat_name not in cat_counts:\r\n            cat_counts[cat_name] = [0, 0, 0, 0, 0]\r\n        cat_counts[cat_name][idx] += 1\r\n\r\n    bldg_keepers = []\r\n\r\n    for m in members:\r\n        cat_id   = get_cat_id(m)\r\n        cat_name = get_cat_name(m)\r\n\r\n        # 1) 카테고리\r\n        if cat_id is None or cat_id not in KEEP_CAT_IDS:\r\n            discarded.append(to_dyn(m))\r\n            bump(cat_name, 1)\r\n            continue\r\n\r\n        # 2) Perimeter (CENTER 기반)\r\n        # 지붕은 keep_roofs=True일 때 KEEP_CAT_IDS에 포함되지만,\r\n        # 평지붕의 중심은 footprint 한가운데라 여기서 자연스럽게 탈락 (의도된 동작).\r\n        # 경사지붕도 footprint 중앙 위에 있어 탈락 → 경사지붕 별도 처리 필요시\r\n        # 이 perimeter 검사를 roof는 통과시키도록 분기 필요.\r\n        if bldg_bb is not None:\r\n            m_bb = get_bbox_dict(m)\r\n            if m_bb is not None:\r\n                if not is_on_perimeter_strict(m_bb, bldg_bb, perim_tol_ft):\r\n                    discarded.append(to_dyn(m))\r\n                    bump(cat_name, 2)\r\n                    continue\r\n\r\n        # 3) Wall: Function == Exterior\r\n        if cat_id == WALL_CAT_ID:\r\n            if not is_exterior_wall(m):\r\n                discarded.append(to_dyn(m))\r\n                bump(cat_name, 3)\r\n                continue\r\n\r\n        # 4) Door/Window: Host가 외벽일 때만\r\n        if filter_dw_by_host and cat_id in (DOOR_CAT_ID, WIN_CAT_ID):\r\n            if not is_hosted_in_exterior_wall(m):\r\n                discarded.append(to_dyn(m))\r\n                bump(cat_name, 4)\r\n                continue\r\n\r\n        bldg_keepers.append(to_dyn(m))\r\n        bump(cat_name, 0)\r\n\r\n    per_building.append(bldg_keepers)\r\n    flat_envelope.extend(bldg_keepers)\r\n\r\n    for cat_name, counts in sorted(cat_counts.items()):\r\n        report.append([grp_id, cat_name,\r\n                       counts[0], counts[1], counts[2], counts[3], counts[4]])\r\n\r\nOUT = [flat_envelope, per_building, report, discarded]",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "9f212102bc9f422d9b35b58188fa0692",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "f6b8a367c26548019814f2ded92f64c1",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8e19d2bcb1c248828c70758a97277b4c",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4be00b7d208b4a35a69fe016a900ef32",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0cc09e01761445678e2330194cf70581",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "245cdfd3c72445cdaa16c49c1f8bebcb",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "20db60aeb7df4245b5e69b6472e52943",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "47d4cc64735546cca71d7ca2e7f287a1",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "0a637765cef342b99babbbbda93c9816",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "bc042d9daa0643f1b00a087bc2373934",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "062cf212893a4fd88fc85d6f74c55da1",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e8500919e99f4b9e8133c365835937b4",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "f9d48f959c2146a8b97a50833ac6e16f",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "bcaa7f9fd1314fe0ad0636587366c80e",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "97ffa85bd055475eaab0d6294d4aa3c5",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 0)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[0];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "44a2306fbd5143bfa840d2fba5e17cfd",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "886754fcd5f646c3a7520aa0eb55ec0a",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6545a0fd697f497992dfa833e2a6d028",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 1)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[1];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "a92d8be62c45447c95676bf96f8b1b47",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "b10a03ac60ed4394b20791e0f6e3ebe4",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8c4e4386ac8b4f429b4550e862aac5eb",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 2)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[2];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "00ea8d7c5f214d0a8dcdadd47c5624a8",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "67fd050058f5415cb14f8a7fd73c6967",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4fa219105a5140c794fe8f81b67981fe",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 3)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[3];"
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573d8"
+      ],
+      "Id": "7a3305161a7d4ed1a577f4bb82881339",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "34969b39653b4569aa1b10466543a544",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573d7"
+      ],
+      "Id": "85a529c6cdbc43d7bffc4d5a877e7aa3",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "856b86755e2f4c3582f96737d0f1af58",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a model element from the document."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\r\n\"\"\"\r\nStep 3 — Target-Facing Filter (외향 법선 vs target 방향)  [문/창 = 호스트 벽 상속]\r\n================================================================================\r\nStep 2의 외피 요소들 중에서, 외향 법선이 target을 향하는 요소만 유지.\r\n\r\n[변경점]\r\n  - 벽/지붕/커튼패널·멀리언  : 자기 법선으로 판정\r\n  - 문/창                    : 자기 법선을 보지 않고 Host 벽의 결정을 상속\r\n                              (호스트 벽이 KEPT면 문/창도 KEPT,\r\n                               호스트 벽이 EXCLUDED면 문/창도 EXCLUDED)\r\n  - 호스트 벽이 입력에 없으면 그 벽 법선을 즉석에서 평가하여 상속\r\n\r\nIN[0]  target Group (또는 Element) — 중심점만 사용\r\nIN[1]  외피 요소 평탄 리스트 (Step 2의 OUT[0])\r\nIN[2]  threshold (cos)              default 0.0\r\n\r\nOUT[0]  통과 요소 (target 향함)\r\nOUT[1]  제외 요소 (반대 / 측면 / 위)\r\nOUT[2]  보고서 [Id, Category, Normal(x,y,z), Dir(x,y,z), Score, Status]\r\nOUT[3]  시각화 Line (요소 중심 → 법선 방향, 길이 1m) — 디버그용\r\n\"\"\"\r\n\r\nimport clr, math\r\n\r\nclr.AddReference('ProtoGeometry')\r\nfrom Autodesk.DesignScript.Geometry import Line, Point\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\n\r\nclr.AddReference(\"RevitNodes\")\r\nimport Revit\r\nclr.ImportExtensions(Revit.Elements)\r\nclr.ImportExtensions(Revit.GeometryConversion)\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import (\r\n    XYZ, UV, Options, BuiltInCategory, Wall, FamilyInstance, RoofBase\r\n)\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# ---------- 호환 / 유틸 ----------\r\ndef eid_int(eid):\r\n    try:    return eid.Value\r\n    except AttributeError:  return eid.IntegerValue\r\n\r\ndef _arg(i, default):\r\n    try:\r\n        v = IN[i]\r\n        return default if v is None else v\r\n    except Exception:\r\n        return default\r\n\r\ndef as_list(x):\r\n    if x is None: return []\r\n    return x if isinstance(x, list) else [x]\r\n\r\n# ---------- 입력 ----------\r\ntarget_uw   = UnwrapElement(IN[0])\r\nelems_raw   = as_list(IN[1])\r\nthreshold   = float(_arg(2, 0.0))\r\n\r\nWALL_CAT_ID = int(BuiltInCategory.OST_Walls)\r\nDOOR_CAT_ID = int(BuiltInCategory.OST_Doors)\r\nWIN_CAT_ID  = int(BuiltInCategory.OST_Windows)\r\nROOF_CAT_ID = int(BuiltInCategory.OST_Roofs)\r\nCPAN_CAT_ID = int(BuiltInCategory.OST_CurtainWallPanels)\r\nCMUL_CAT_ID = int(BuiltInCategory.OST_CurtainWallMullions)\r\n\r\n# ---------- target 중심 ----------\r\ntbb = target_uw.get_BoundingBox(None)\r\nif tbb is None:\r\n    OUT = [\"ERROR: target BBox 없음\", [], [], []]\r\n    raise SystemExit\r\n\r\ntarget_center = XYZ(\r\n    (tbb.Min.X + tbb.Max.X) * 0.5,\r\n    (tbb.Min.Y + tbb.Max.Y) * 0.5,\r\n    (tbb.Min.Z + tbb.Max.Z) * 0.5,\r\n)\r\n\r\n# ---------- XYZ 벡터 도구 ----------\r\ndef xyz_sub(a, b):  return XYZ(a.X-b.X, a.Y-b.Y, a.Z-b.Z)\r\ndef xyz_dot(a, b):  return a.X*b.X + a.Y*b.Y + a.Z*b.Z\r\ndef xyz_norm(a):    return math.sqrt(a.X*a.X + a.Y*a.Y + a.Z*a.Z)\r\ndef xyz_unit(a):\r\n    n = xyz_norm(a)\r\n    return XYZ(0,0,0) if n < 1e-12 else XYZ(a.X/n, a.Y/n, a.Z/n)\r\ndef xyz_add_scaled(p, v, s):  return XYZ(p.X + v.X*s, p.Y + v.Y*s, p.Z + v.Z*s)\r\n\r\n# ---------- 요소별 중심 / 법선 ----------\r\ndef get_cat_id(e):\r\n    cat = e.Category\r\n    return None if cat is None else eid_int(cat.Id)\r\n\r\ndef bbox_center(elem):\r\n    bb = elem.get_BoundingBox(None)\r\n    if bb is None: return None\r\n    return XYZ((bb.Min.X+bb.Max.X)*0.5,\r\n               (bb.Min.Y+bb.Max.Y)*0.5,\r\n               (bb.Min.Z+bb.Max.Z)*0.5)\r\n\r\ndef wall_normal(w):\r\n    \"\"\"Revit Wall은 Orientation 속성으로 외향 법선 제공.\"\"\"\r\n    try:\r\n        n = w.Orientation\r\n        return xyz_unit(n) if n is not None else None\r\n    except Exception:\r\n        return None\r\n\r\ndef famins_normal(fi):\r\n    \"\"\"커튼패널 등은 FacingOrientation 또는 host wall 법선 사용.\"\"\"\r\n    try:\r\n        n = fi.FacingOrientation\r\n        if n is not None:\r\n            return xyz_unit(n)\r\n    except Exception:\r\n        pass\r\n    try:\r\n        host = fi.Host\r\n        if host is not None and get_cat_id(host) == WALL_CAT_ID:\r\n            return wall_normal(host)\r\n    except Exception:\r\n        pass\r\n    return None\r\n\r\ndef roof_normal(roof):\r\n    \"\"\"Roof는 top face의 법선(가장 z가 높은 위쪽 face) 사용.\"\"\"\r\n    try:\r\n        opts = Options()\r\n        geom = roof.get_Geometry(opts)\r\n        best_face, best_z = None, -1e18\r\n        for obj in geom:\r\n            if not hasattr(obj, \"Faces\"):\r\n                continue\r\n            for face in obj.Faces:\r\n                try:\r\n                    bb = face.GetBoundingBox()\r\n                    u = (bb.Min.U + bb.Max.U) * 0.5\r\n                    v = (bb.Min.V + bb.Max.V) * 0.5\r\n                    uv = UV(u, v)\r\n                    n  = face.ComputeNormal(uv)\r\n                    p  = face.Evaluate(uv)\r\n                    if n.Z > 0 and p.Z > best_z:\r\n                        best_z = p.Z\r\n                        best_face = (face, uv)\r\n                except Exception:\r\n                    pass\r\n        if best_face is not None:\r\n            f, uv = best_face\r\n            return xyz_unit(f.ComputeNormal(uv))\r\n    except Exception:\r\n        pass\r\n    return None\r\n\r\ndef get_normal_and_center(elem):\r\n    \"\"\"문/창 제외 요소들의 법선·중심.\"\"\"\r\n    cat_id = get_cat_id(elem)\r\n    c = bbox_center(elem)\r\n    if c is None:\r\n        return None, None\r\n    if cat_id == WALL_CAT_ID:\r\n        return wall_normal(elem), c\r\n    if cat_id in (CPAN_CAT_ID, CMUL_CAT_ID):\r\n        return famins_normal(elem), c\r\n    if cat_id == ROOF_CAT_ID:\r\n        return roof_normal(elem), c\r\n    # 문/창은 여기 오면 안 됨(2차 패스에서 처리)\r\n    return None, c\r\n\r\n# ---------- 판정 함수 ----------\r\ndef evaluate(n, c):\r\n    \"\"\"법선/중심으로 score, status 계산.\"\"\"\r\n    if n is None or c is None:\r\n        return None, None, None\r\n    d = xyz_unit(xyz_sub(target_center, c))\r\n    score = xyz_dot(n, d)\r\n    status = \"KEPT\" if score > threshold else \"EXCLUDED\"\r\n    return status, d, score\r\n\r\ndef add_vis(c, n):\r\n    \"\"\"시각화 라인 추가.\"\"\"\r\n    try:\r\n        p0 = XYZ(c.X, c.Y, c.Z).ToPoint()\r\n        p1 = xyz_add_scaled(c, n, 3.28).ToPoint()\r\n        vis_lines.append(Line.ByStartPointEndPoint(p0, p1))\r\n    except Exception:\r\n        pass\r\n\r\n# ---------- 결과 컨테이너 ----------\r\npassed, excluded = [], []\r\nreport = [[\"ElementId\",\"Category\",\"Nx\",\"Ny\",\"Nz\",\"Dx\",\"Dy\",\"Dz\",\"Score\",\"Status\"]]\r\nvis_lines = []\r\n\r\n# wall_id(int) → (\"KEPT\"/\"EXCLUDED\", n, c, d, score)\r\nwall_status = {}\r\n\r\n# 문/창은 2차 패스로 미룸\r\ndoors_windows = []\r\n\r\n# ============================================================\r\n# 1차 패스: 벽 / 지붕 / 커튼패널·멀리언 (자기 법선으로 판정)\r\n# ============================================================\r\nfor raw in elems_raw:\r\n    uw = UnwrapElement(raw)\r\n    cat_id = get_cat_id(uw)\r\n    cat_name = uw.Category.Name if uw.Category else \"?\"\r\n\r\n    # 문/창은 잠시 보류\r\n    if cat_id in (DOOR_CAT_ID, WIN_CAT_ID):\r\n        doors_windows.append(raw)\r\n        continue\r\n\r\n    n, c = get_normal_and_center(uw)\r\n\r\n    if n is None or c is None:\r\n        passed.append(raw)\r\n        report.append([eid_int(uw.Id), cat_name,\r\n                       \"-\",\"-\",\"-\",\"-\",\"-\",\"-\",\"-\", \"KEPT(no normal)\"])\r\n        continue\r\n\r\n    status, d, score = evaluate(n, c)\r\n\r\n    if status == \"KEPT\":\r\n        passed.append(raw)\r\n    else:\r\n        excluded.append(raw)\r\n\r\n    # 벽 결과는 캐시에 저장 (문/창이 상속용으로 사용)\r\n    if cat_id == WALL_CAT_ID:\r\n        wall_status[eid_int(uw.Id)] = (status, n, c, d, score)\r\n\r\n    add_vis(c, n)\r\n    report.append([\r\n        eid_int(uw.Id), cat_name,\r\n        round(n.X, 3), round(n.Y, 3), round(n.Z, 3),\r\n        round(d.X, 3), round(d.Y, 3), round(d.Z, 3),\r\n        round(score, 3), status\r\n    ])\r\n\r\n# ============================================================\r\n# 2차 패스: 문 / 창 (호스트 벽 결정을 그대로 상속)\r\n# ============================================================\r\nfor raw in doors_windows:\r\n    uw = UnwrapElement(raw)\r\n    cat_name = uw.Category.Name if uw.Category else \"?\"\r\n\r\n    # 호스트 찾기\r\n    host = None\r\n    try:\r\n        host = uw.Host\r\n    except Exception:\r\n        pass\r\n\r\n    status, n, c, d, score, note = None, None, None, None, None, \"\"\r\n\r\n    if host is not None and get_cat_id(host) == WALL_CAT_ID:\r\n        host_id = eid_int(host.Id)\r\n\r\n        if host_id in wall_status:\r\n            # ✅ 입력에 있는 호스트 벽 → 그대로 상속\r\n            status, n, c, d, score = wall_status[host_id]\r\n            note = \"inherit host {}\".format(host_id)\r\n        else:\r\n            # 호스트 벽이 입력에 없음 → 그 벽 법선을 즉석 평가하여 상속\r\n            nh = wall_normal(host)\r\n            ch = bbox_center(host)\r\n            sh, dh, sch = evaluate(nh, ch)\r\n            if sh is not None:\r\n                status, n, c, d, score = sh, nh, ch, dh, sch\r\n                note = \"inherit host {} (not in input)\".format(host_id)\r\n\r\n    if status is None:\r\n        # 호스트가 벽이 아니거나 법선을 못 구함 → 안전하게 KEEP\r\n        passed.append(raw)\r\n        report.append([eid_int(uw.Id), cat_name,\r\n                       \"-\",\"-\",\"-\",\"-\",\"-\",\"-\",\"-\", \"KEPT(no host wall)\"])\r\n        continue\r\n\r\n    if status == \"KEPT\":\r\n        passed.append(raw)\r\n    else:\r\n        excluded.append(raw)\r\n\r\n    # 문/창 자체의 시각화 라인은 굳이 그리지 않음\r\n    # (호스트 벽 라인이 이미 1차에서 그려졌으므로 중복 방지)\r\n\r\n    report.append([\r\n        eid_int(uw.Id), cat_name,\r\n        round(n.X, 3), round(n.Y, 3), round(n.Z, 3),\r\n        round(d.X, 3), round(d.Y, 3), round(d.Z, 3),\r\n        round(score, 3), \"{} ({})\".format(status, note)\r\n    ])\r\n\r\nOUT = [passed, excluded, report, vis_lines]",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "ef74b200ae9a47a1afd9b048edd27416",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "80ef8d28b9b941ff8066927804872ca1",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "accfb7d3ae2545ae9ba9010abe645b33",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a31ce4297fa44206acb1422e5336612a",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c71795d205aa440fa5a5369c523add72",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "ece8c0ec33c54485900fd61974810de9",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9f52d800711146918f228a69525c73aa",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": -0.1
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "0daab209554f4c399ca965f41c331a03",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "2a7e916ecc3d43a284101a751d345ac2",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "19228a6986db4204bc9cb07214ceb049",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 0)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[0];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "0b8dad8e0963497e9ae91a173a52f61f",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "ae66d3db8d244f45b5de4eb4df5b0c9d",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "b153c5971ab6496e911eb0d90cf804fb",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 1)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[1];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "859f09317e244ba2a6fb780301e4b13c",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "bf9684c6f7344b8b9b5d8d439d2962bd",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0ae69f1aff5e49df9b475dbc333dffa6",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 2)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[2];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "91e0b8fc86974a698f2f7894b62140ce",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "c52422033d2948b0bff57a78144303c9",
+          "Name": "lst",
+          "Description": "lst",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "9d7c8a97e090499f9cc0777286e8ae93",
+          "Name": "function",
+          "Description": "DesignScript.Builtin.Get.ValueAtIndex(lst, 3)",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "lst[3];"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "6d561851dc7942e695d610767184893e",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "b4f19e000ce647a6bdc76dba547894a2",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4e530ecc2085438297250639102e51dc",
+          "Name": "color",
+          "Description": "The color to apply to a solid fill on the element.\n\nColor",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e8ab8b5e9f644f0ea797a6adceeb7683",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Revit.Elements.Element.OverrideColorInView@DSCore.Color",
+      "Replication": "Auto",
+      "Description": "Override the element's color in the active view.\n\nElement.OverrideColorInView (color: Color): Element"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "758cd69d8a23449f99bc203197fc4294",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "428d24ed258a4c939355c6326b878730",
+          "Name": "alpha",
+          "Description": "Alpha value (between 0 and 255 inclusive)\n\nint\nDefault value : 255",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2b007891e2184f049e1e3975fe752626",
+          "Name": "red",
+          "Description": "Red value for RGB color model (between 0 and 255 inclusive)\n\nint\nDefault value : 0",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2da586fded5d4cedae01fee3f05ad7d8",
+          "Name": "green",
+          "Description": "Green value for RGB color model (between 0 and 255 inclusive)\n\nint\nDefault value : 0",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "afa031d323a746e49359db56dd878de3",
+          "Name": "blue",
+          "Description": "Blue value for RGB color model (between 0 and 255 inclusive)\n\nint\nDefault value : 0",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7da0638ad52746a780f427cad4682881",
+          "Name": "color",
+          "Description": "Color created from ARGB",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.Color.ByARGB@int,int,int,int",
+      "Replication": "Auto",
+      "Description": "Construct a color by alpha, red, green, and blue components.\n\nColor.ByARGB (alpha: int = 255, red: int = 0, green: int = 0, blue: int = 0): Color"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "8dffdb3acf1d4b828ea34c8fc94881d6",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "68005cdeb6714ddb803b1f1952f13ab1",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 255.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "a577f0a17c534871ab9eee1480d0adf4",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a0a954b215df42f198fff0a3dc3fb6e0",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "import clr\r\nclr.AddReference('RevitAPI')\r\nclr.AddReference('RevitServices')\r\nfrom Autodesk.Revit.DB import ElementId\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom System.Collections.Generic import List\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\nuidoc = DocumentManager.Instance.CurrentUIApplication.ActiveUIDocument\r\n\r\n# IN[0]에 Element 객체 리스트가 들어옴\r\nelements = IN[0]\r\nelement_ids = List[ElementId]()\r\n\r\nfor e in elements:\r\n    # Dynamo Element를 Revit Element로 변환 후 ID 추출\r\n    try:\r\n        # Dynamo wrapper인 경우\r\n        element_ids.Add(e.InternalElement.Id)\r\n    except:\r\n        try:\r\n            # 이미 Revit Element인 경우\r\n            element_ids.Add(e.Id)\r\n        except:\r\n            # 혹시 정수 ID가 섞여있는 경우\r\n            element_ids.Add(ElementId(int(e)))\r\n\r\n# Revit UI에서 실제로 선택\r\nuidoc.Selection.SetElementIds(element_ids)\r\n\r\nOUT = \"선택 완료: {} 개\".format(len(element_ids))",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "78b61fb8b94f46ada1a7cac0a2175f85",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "1319cbcb92e641409749b30dba168b50",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7e53ef7245054011acd3c7f417d4cd6e",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "8007aebed9944f47a47747a3c37bc276",
+      "End": "3b3643d5d8134d3ba245447b7b4a2890",
+      "Id": "485ab602cc214f79a1efee58a698c13d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8007aebed9944f47a47747a3c37bc276",
+      "End": "f5a0e0cb170e4abfabbdf5351da154f0",
+      "Id": "1af3adaf4dd2404a9b90cd9d17adeb74",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8007aebed9944f47a47747a3c37bc276",
+      "End": "80ef8d28b9b941ff8066927804872ca1",
+      "Id": "c07b5fbb54b5416d9dc7847d95120389",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "00bf009524f54194af8cfe93e83190fe",
+      "End": "e599dfe2a6f4428484f633aede657999",
+      "Id": "27238bf387d44c419c15ed2c238f9c41",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "60ec73fe03cf457092a992b985b65dd1",
+      "End": "6887a15eabd248eab105ddfa0a3796f0",
+      "Id": "03495ed1ebba433e9333dfa4e7e218f2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "02d6e89bfb2d4dcfa440335123c67984",
+      "End": "630943df84b849019501db0e06ecc761",
+      "Id": "fee0e414e3c1445eb94bb5d00371b2ae",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2a1960f22460427e8e9889d24f3ceedb",
+      "End": "fc91c1c6c55f4987bd6843317f3032ab",
+      "Id": "b876c942f52b4d258ab7a034abf84327",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a9a0f8b7f57e465eb59f6594820b733a",
+      "End": "0d3564bcef7d4e15b29df779f5b6b3c9",
+      "Id": "553a2b4dd98147e49262a85c5642a452",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1b5ca746b59b43f899655912f9c47c36",
+      "End": "056d0ba3ff724137b36809ffdf0193ad",
+      "Id": "bda545986a284730bd3dde2e30b1dec7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1b5ca746b59b43f899655912f9c47c36",
+      "End": "5ee0c845611f466a8451284f2cd480fa",
+      "Id": "72e57c99b20f44548af791c8982264d3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1b5ca746b59b43f899655912f9c47c36",
+      "End": "d594f6e4aa5c4de48d3b139a3c9adf0c",
+      "Id": "7cb3e520341d4a98a0309c06d7f66776",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1b5ca746b59b43f899655912f9c47c36",
+      "End": "87a11cbc7fba477eb6b808a81216afbd",
+      "Id": "ff9a455e33d446eea4295bfccdae31ea",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3eb58b7db61046469c1345ce463f3e20",
+      "End": "d3d6d995bc19480ba94e4809582812bb",
+      "Id": "556eb05d7f764878bba2ff11e434c9ff",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a63ef462c52140eb825223c3ab531e51",
+      "End": "6e70b9039d0c472eab0bedd26ef96605",
+      "Id": "6b8c2676f2d743378197d447fc8968d5",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "84faf2c939634ada928ea1ca2a3e46bd",
+      "End": "18301885bf5546d4860bc7a4ecc6565d",
+      "Id": "128340429b88430bb7538ba1f0028b7e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "441276e63cfb4316be784d7f156c8878",
+      "End": "2de82038cf0d49529d6bf364cbb0d7fd",
+      "Id": "64e140769f504fe8885c067413921e52",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "cc151fac80f140ad810d516849900433",
+      "End": "b8cc329cd04d4b2389d1209807eb5252",
+      "Id": "b8454ab684684111ad32bf39a7edeab1",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "27781a5449284b6dbcbaaa9b7a4a1a1a",
+      "End": "8f2d7d07c4a146f08d5e815884493c69",
+      "Id": "da400a079bc6461694a0feed694923f8",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "36a2de523a244e93b8d4abe53ab9f75e",
+      "End": "7ea7382f98d943e78c66c7809000e430",
+      "Id": "c6e622262f7d4f7b9740cc31ffab987a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "36a2de523a244e93b8d4abe53ab9f75e",
+      "End": "ef86b3fcc26c4fd9bede8adaafc62641",
+      "Id": "1b4d2d38306b4dd48eede89d51c77085",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "36a2de523a244e93b8d4abe53ab9f75e",
+      "End": "7bdeb3edf6474e2c89b1aeb787798ea6",
+      "Id": "112e44b9420c4dd4b62f2ee125c611ab",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "36a2de523a244e93b8d4abe53ab9f75e",
+      "End": "adfa869d88324448a5e155ac7b642788",
+      "Id": "44065df3216f466c858014d53c9011b4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "36a2de523a244e93b8d4abe53ab9f75e",
+      "End": "accce7603edc4092943858e843259303",
+      "Id": "801e015745f44ae98ca4838541a0bc1d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "124593dbf5ff4093a9367741e001a330",
+      "End": "b365d7117bd1419894015c584daf715e",
+      "Id": "3ae6ed39b69c4b61bee0826ac6f37d06",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7e5088b3f1c0475697caf5d6ebc439c7",
+      "End": "3370185a16b84fadaeaebf18c2043e4b",
+      "Id": "2612474c16934b439ca7766c39eef2c2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6d4b2866fb28464aacf0d81043e51bdc",
+      "End": "f6b8a367c26548019814f2ded92f64c1",
+      "Id": "ac4bdb88326b41a9afc485533f220d19",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "245cdfd3c72445cdaa16c49c1f8bebcb",
+      "End": "bcaa7f9fd1314fe0ad0636587366c80e",
+      "Id": "0aff0200831848ceaab281ba266a1c50",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "245cdfd3c72445cdaa16c49c1f8bebcb",
+      "End": "886754fcd5f646c3a7520aa0eb55ec0a",
+      "Id": "b5a09a7d474d41f7b507a78cd61cfabe",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "245cdfd3c72445cdaa16c49c1f8bebcb",
+      "End": "b10a03ac60ed4394b20791e0f6e3ebe4",
+      "Id": "ef70f3056bff49678e4849ab6112f63d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "245cdfd3c72445cdaa16c49c1f8bebcb",
+      "End": "67fd050058f5415cb14f8a7fd73c6967",
+      "Id": "bdc38c325cfa42cbaa6e90312764db4c",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "47d4cc64735546cca71d7ca2e7f287a1",
+      "End": "8e19d2bcb1c248828c70758a97277b4c",
+      "Id": "f50b48afcf5f409cac20bdacf125043b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "bc042d9daa0643f1b00a087bc2373934",
+      "End": "0cc09e01761445678e2330194cf70581",
+      "Id": "f73559612f8341aaace29cbd50faf8cd",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e8500919e99f4b9e8133c365835937b4",
+      "End": "4be00b7d208b4a35a69fe016a900ef32",
+      "Id": "0ce0cf764de848d798caea69fb4da046",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "97ffa85bd055475eaab0d6294d4aa3c5",
+      "End": "accfb7d3ae2545ae9ba9010abe645b33",
+      "Id": "4e159f5a60c3438c9e680bbfc44c9965",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "34969b39653b4569aa1b10466543a544",
+      "End": "3d78ae00edb245efa28896c0ce605b6c",
+      "Id": "edeb711a461c497bbdd3506036814244",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "856b86755e2f4c3582f96737d0f1af58",
+      "End": "365a473a320640ec98c4b27f15b729eb",
+      "Id": "51b4265527b647ccb0d527b99bd140f6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c71795d205aa440fa5a5369c523add72",
+      "End": "bf9684c6f7344b8b9b5d8d439d2962bd",
+      "Id": "69c795642a464ccb8a4ca4208b08ab6b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c71795d205aa440fa5a5369c523add72",
+      "End": "c52422033d2948b0bff57a78144303c9",
+      "Id": "f83de1aaca494634b729d846661a8c79",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c71795d205aa440fa5a5369c523add72",
+      "End": "2a7e916ecc3d43a284101a751d345ac2",
+      "Id": "3268e7ce24e049149a7acbd67cd5648d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c71795d205aa440fa5a5369c523add72",
+      "End": "ae66d3db8d244f45b5de4eb4df5b0c9d",
+      "Id": "65e3c5af125444ebaa8a79642ac1dc15",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9f52d800711146918f228a69525c73aa",
+      "End": "a31ce4297fa44206acb1422e5336612a",
+      "Id": "66c66a6986a149c0a1e047ac01d4497f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "19228a6986db4204bc9cb07214ceb049",
+      "End": "1319cbcb92e641409749b30dba168b50",
+      "Id": "416bf7c344f3467987756cd41f1ecce2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7da0638ad52746a780f427cad4682881",
+      "End": "4e530ecc2085438297250639102e51dc",
+      "Id": "6c53e9f5e5214b6cad663da8b7163937",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "68005cdeb6714ddb803b1f1952f13ab1",
+      "End": "2b007891e2184f049e1e3975fe752626",
+      "Id": "4405d8b567944a628b47fd196478a48d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a0a954b215df42f198fff0a3dc3fb6e0",
+      "End": "428d24ed258a4c939355c6326b878730",
+      "Id": "7bbbc7ac2a0245c587d600873eab6cce",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a0a954b215df42f198fff0a3dc3fb6e0",
+      "End": "2da586fded5d4cedae01fee3f05ad7d8",
+      "Id": "b2858bd517e848a1aea819295cadaf1f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a0a954b215df42f198fff0a3dc3fb6e0",
+      "End": "afa031d323a746e49359db56dd878de3",
+      "Id": "074c0500150f43a1963b6a0cf677b99c",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "3.6",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "9.1",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.2.11575",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "e785bae659844a548ef88fd219cd5936",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1054.510737517243,
+        "Y": -452.3769479683465
+      },
+      {
+        "Id": "559d284a61a64eaab175adbdaf8674ea",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1056.2600948671893,
+        "Y": -30.919247268526192
+      },
+      {
+        "Id": "d71ba9f8e8624cf0ae7ae0a88957b48f",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1059.5764045779515,
+        "Y": -299.7352994099788
+      },
+      {
+        "Id": "1386c3054f68472e8dba3a59623b0886",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -908.0524603961762,
+        "Y": -296.5855211439084
+      },
+      {
+        "Id": "e010ce9514f745bb9fa09087df46677c",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1056.2799324107914,
+        "Y": -167.61473864338757
+      },
+      {
+        "Id": "dc379a049ef44312868de7c408bf6ed4",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -901.5112725133135,
+        "Y": -167.06497530724153
+      },
+      {
+        "Id": "078abd1f42fc4ec0bcdfe8508c6ae04a",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -489.92038804209733,
+        "Y": -117.03341086089745
+      },
+      {
+        "Id": "66c7e0fc612142619cbf9ebc58a14fa3",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1046.081369312491,
+        "Y": 345.1972609139167
+      },
+      {
+        "Id": "d41bb8d8f4974ce28e38d62de4e4d203",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1049.1771765577641,
+        "Y": 159.32080196682966
+      },
+      {
+        "Id": "5adc71f0839d4b2b9edda3c90e6422ba",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1049.0962271773801,
+        "Y": 530.0174614758299
+      },
+      {
+        "Id": "3d7cba3481b1450e89d0d293018a336c",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -210.03268810861164,
+        "Y": -396.6175821842412
+      },
+      {
+        "Id": "73928a80858d445cb181bc7305cb4688",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -207.6955482814319,
+        "Y": -100.34921796921446
+      },
+      {
+        "Id": "de6fb7c733dd481aa9c7766bc205e58c",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -212.4977042810724,
+        "Y": 381.55753006292264
+      },
+      {
+        "Id": "af975e87fd2a4630b4c05e64484869a4",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -208.35803053744712,
+        "Y": 197.45682057972124
+      },
+      {
+        "Id": "8558d01cdec34df0b35852b95685419c",
+        "Name": "List Create",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -723.7778477267984,
+        "Y": 135.29527331278825
+      },
+      {
+        "Id": "50d54a53b94a4c7786d02d2963b4fab1",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 271.98647887086895,
+        "Y": -315.3151029144676
+      },
+      {
+        "Id": "c6d5c1e9ecf14ed8b1687e6c14ea25d1",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 95.9703605369416,
+        "Y": -4.203956557102742
+      },
+      {
+        "Id": "5752105c31404c08933a4ea483cc45f9",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100.18835666043856,
+        "Y": 135.41301455709925
+      },
+      {
+        "Id": "1ea80e1e0df74cc6b25cc05174ba0651",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 720.9274639603516,
+        "Y": -394.63843307359684
+      },
+      {
+        "Id": "af5b23ff82024779bec4cbcf482f365c",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 721.8221929888125,
+        "Y": -126.73054705819311
+      },
+      {
+        "Id": "92cd929fc31f45619e9e84ae65e803ab",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 735.8945947786967,
+        "Y": 103.56404676543218
+      },
+      {
+        "Id": "c11492f837234386a1729d14ce968d25",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 425.41452102838525,
+        "Y": 285.9169060683731
+      },
+      {
+        "Id": "170d94486383494ba4e9ddd875d7227d",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 736.9522162503879,
+        "Y": 284.8117733757291
+      },
+      {
+        "Id": "9f212102bc9f422d9b35b58188fa0692",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1281.9424153723287,
+        "Y": -390.08871222901223
+      },
+      {
+        "Id": "20db60aeb7df4245b5e69b6472e52943",
+        "Name": "Boolean",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040.7087300200246,
+        "Y": -296.2423026616077
+      },
+      {
+        "Id": "0a637765cef342b99babbbbda93c9816",
+        "Name": "Boolean",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040.8723243902773,
+        "Y": -46.491863659000046
+      },
+      {
+        "Id": "062cf212893a4fd88fc85d6f74c55da1",
+        "Name": "Boolean",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1041.165828884099,
+        "Y": -171.4121511948805
+      },
+      {
+        "Id": "f9d48f959c2146a8b97a50833ac6e16f",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1529.1519426133143,
+        "Y": -392.2865498058304
+      },
+      {
+        "Id": "44a2306fbd5143bfa840d2fba5e17cfd",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1792.7444079166673,
+        "Y": -389.99535562835763
+      },
+      {
+        "Id": "a92d8be62c45447c95676bf96f8b1b47",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1530.040846892188,
+        "Y": 85.8423466636225
+      },
+      {
+        "Id": "00ea8d7c5f214d0a8dcdadd47c5624a8",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1797.7572153862614,
+        "Y": 90.84667087505875
+      },
+      {
+        "Id": "7a3305161a7d4ed1a577f4bb82881339",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1048.6581065480595,
+        "Y": 720.8837512161132
+      },
+      {
+        "Id": "85a529c6cdbc43d7bffc4d5a877e7aa3",
+        "Name": "Select Model Element",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1052.2838799080887,
+        "Y": 908.7374028504652
+      },
+      {
+        "Id": "ef74b200ae9a47a1afd9b048edd27416",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2232.5585689235613,
+        "Y": -391.06238977970247
+      },
+      {
+        "Id": "ece8c0ec33c54485900fd61974810de9",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2047.6901770056795,
+        "Y": -267.21207535152894
+      },
+      {
+        "Id": "0daab209554f4c399ca965f41c331a03",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2508.0281849976564,
+        "Y": -393.2401028459566
+      },
+      {
+        "Id": "0b8dad8e0963497e9ae91a173a52f61f",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2769.334386147617,
+        "Y": -392.10307416766
+      },
+      {
+        "Id": "859f09317e244ba2a6fb780301e4b13c",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2509.530111071873,
+        "Y": 89.49317732450368
+      },
+      {
+        "Id": "91e0b8fc86974a698f2f7894b62140ce",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2791.5443142791073,
+        "Y": 92.42294902939216
+      },
+      {
+        "Id": "6d561851dc7942e695d610767184893e",
+        "Name": "Element.OverrideColorInView",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3857.622821692353,
+        "Y": -528.867430235244
+      },
+      {
+        "Id": "758cd69d8a23449f99bc203197fc4294",
+        "Name": "Color.ByARGB",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3857.6228216923523,
+        "Y": -325.78904559037255
+      },
+      {
+        "Id": "8dffdb3acf1d4b828ea34c8fc94881d6",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3660.340354038806,
+        "Y": -197.38212352389968
+      },
+      {
+        "Id": "a577f0a17c534871ab9eee1480d0adf4",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3663.434812914034,
+        "Y": -329.06956032873785
+      },
+      {
+        "Id": "78b61fb8b94f46ada1a7cac0a2175f85",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3039.860467377626,
+        "Y": 98.0202962236292
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "21cf66cf075b4616bc96d82dc5592fb3",
+        "Title": "Step. 1",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "e785bae659844a548ef88fd219cd5936",
+          "559d284a61a64eaab175adbdaf8674ea",
+          "d71ba9f8e8624cf0ae7ae0a88957b48f",
+          "1386c3054f68472e8dba3a59623b0886",
+          "e010ce9514f745bb9fa09087df46677c",
+          "dc379a049ef44312868de7c408bf6ed4",
+          "078abd1f42fc4ec0bcdfe8508c6ae04a",
+          "66c7e0fc612142619cbf9ebc58a14fa3",
+          "d41bb8d8f4974ce28e38d62de4e4d203",
+          "5adc71f0839d4b2b9edda3c90e6422ba",
+          "3d7cba3481b1450e89d0d293018a336c",
+          "73928a80858d445cb181bc7305cb4688",
+          "de6fb7c733dd481aa9c7766bc205e58c",
+          "af975e87fd2a4630b4c05e64484869a4",
+          "8558d01cdec34df0b35852b95685419c",
+          "7a3305161a7d4ed1a577f4bb82881339",
+          "85a529c6cdbc43d7bffc4d5a877e7aa3",
+          "0a7dc49be374499eb37d93044bf20d09",
+          "f9b4f2a7b6604e27aab68799eefb4812",
+          "046e4ce89c984ccba4087af3a29ad343",
+          "c8448fcd47a2474b9a3f62b069d4bb25"
+        ],
+        "HasNestedGroups": false,
+        "Left": -1069.5764045779515,
+        "Top": -527.6175821842412,
+        "Width": 1073.8808562965196,
+        "Height": 1587.3549850347063,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -454.6175821842412,
+        "InitialHeight": 1508.3549850347063,
+        "TextblockHeight": 63.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "e732980e3448463ab2a937c1f0e73269",
+        "Title": "Step. 2",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "50d54a53b94a4c7786d02d2963b4fab1",
+          "c6d5c1e9ecf14ed8b1687e6c14ea25d1",
+          "5752105c31404c08933a4ea483cc45f9",
+          "1ea80e1e0df74cc6b25cc05174ba0651",
+          "af5b23ff82024779bec4cbcf482f365c",
+          "92cd929fc31f45619e9e84ae65e803ab",
+          "c11492f837234386a1729d14ce968d25",
+          "170d94486383494ba4e9ddd875d7227d",
+          "c2e88094f8944526ac03ab77fc0c5955",
+          "b9ce56773b9a4303815b4e386e82cbd4",
+          "bf2b7d3cc7bc4e8086b7152a3bb5e7a6",
+          "8daa64efbd454218bd422b7526d71954",
+          "f4c7ca64caa34580a09338056a661b1b"
+        ],
+        "HasNestedGroups": false,
+        "Left": 85.9703605369416,
+        "Top": -525.6384330735968,
+        "Width": 862.9818557134463,
+        "Height": 943.55533914197,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -452.63843307359684,
+        "InitialHeight": 883.55533914197,
+        "TextblockHeight": 63.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "ffb47de84c0e467a8a830b03dff7c9a2",
+        "Title": "Step. 3",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "9f212102bc9f422d9b35b58188fa0692",
+          "20db60aeb7df4245b5e69b6472e52943",
+          "0a637765cef342b99babbbbda93c9816",
+          "062cf212893a4fd88fc85d6f74c55da1",
+          "f9d48f959c2146a8b97a50833ac6e16f",
+          "44a2306fbd5143bfa840d2fba5e17cfd",
+          "a92d8be62c45447c95676bf96f8b1b47",
+          "00ea8d7c5f214d0a8dcdadd47c5624a8",
+          "4f28b1fd34694f8aa6b0b7cfd1396770",
+          "7118a7dfca7b46aa836b9bffafbe9af1",
+          "e52bd585cb384a9ebc6b442396687a7e",
+          "1ee3691438f54be2bfe1755d776e4bdc"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1030.7087300200246,
+        "Top": -523.2865498058304,
+        "Width": 979.0484853662367,
+        "Height": 746.1332206808892,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -450.2865498058304,
+        "InitialHeight": 686.1332206808892,
+        "TextblockHeight": 63.0,
+        "Background": "#FFD4B6DB"
+      },
+      {
+        "Id": "db09d1e46c024000afd92d0412be5821",
+        "Title": "Step. 4",
+        "DescriptionText": "Description <Double click here to edit group description>",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "ef74b200ae9a47a1afd9b048edd27416",
+          "ece8c0ec33c54485900fd61974810de9",
+          "0daab209554f4c399ca965f41c331a03",
+          "0b8dad8e0963497e9ae91a173a52f61f",
+          "859f09317e244ba2a6fb780301e4b13c",
+          "91e0b8fc86974a698f2f7894b62140ce",
+          "8d4c33f1d5ff442a958b18dd92204104",
+          "5a900a18d5604417b5ceaa623cc1d276",
+          "614a91ab6c184169a72a748d0b51d163",
+          "1e0f992c2f984a1fab10709f361cf3bb"
+        ],
+        "HasNestedGroups": false,
+        "Left": 2037.6901770056795,
+        "Top": -524.2401028459566,
+        "Width": 965.8541372734278,
+        "Height": 748.6630518753487,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -451.2401028459566,
+        "InitialHeight": 688.6630518753487,
+        "TextblockHeight": 63.0,
+        "Background": "#FFFFC999"
+      },
+      {
+        "Id": "031d75b2a9204c5bafb9db914615a9a8",
+        "Title": "Step 2-B result -> red",
+        "DescriptionText": "Description <Double click here to edit group description>",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "6d561851dc7942e695d610767184893e",
+          "758cd69d8a23449f99bc203197fc4294",
+          "8dffdb3acf1d4b828ea34c8fc94881d6",
+          "a577f0a17c534871ab9eee1480d0adf4"
+        ],
+        "HasNestedGroups": false,
+        "Left": 3650.340354038806,
+        "Top": -601.867430235244,
+        "Width": 511.2824676535479,
+        "Height": 536.4853067113443,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -528.867430235244,
+        "InitialHeight": 476.4853067113443,
+        "TextblockHeight": 63.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "aad6b7fae957493a9ff74b7150b53e08",
+        "Title": "영향을 주는 요소만 추출",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "78b61fb8b94f46ada1a7cac0a2175f85",
+          "21cf66cf075b4616bc96d82dc5592fb3",
+          "e732980e3448463ab2a937c1f0e73269",
+          "ffb47de84c0e467a8a830b03dff7c9a2",
+          "db09d1e46c024000afd92d0412be5821"
+        ],
+        "HasNestedGroups": true,
+        "Left": -1079.5764045779515,
+        "Top": -600.6175821842412,
+        "Width": 4303.436871955577,
+        "Height": 1675.3549850347063,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -527.6175821842412,
+        "InitialHeight": 1553.3549850347063,
+        "TextblockHeight": 63.0,
+        "Background": "#FFD8D8D8"
+      },
+      {
+        "Id": "0a7dc49be374499eb37d93044bf20d09",
+        "Title": "Passed",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": -139.03268810861164,
+        "Top": -446.6175821842412,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "3d7cba3481b1450e89d0d293018a336c"
+      },
+      {
+        "Id": "f9b4f2a7b6604e27aab68799eefb4812",
+        "Title": "Excluded",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": -142.1955482814319,
+        "Top": -150.34921796921446,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "73928a80858d445cb181bc7305cb4688"
+      },
+      {
+        "Id": "046e4ce89c984ccba4087af3a29ad343",
+        "Title": "report",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": -135.85803053744712,
+        "Top": 147.45682057972124,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "af975e87fd2a4630b4c05e64484869a4"
+      },
+      {
+        "Id": "c8448fcd47a2474b9a3f62b069d4bb25",
+        "Title": "true_north_rot_deg",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": -173.9977042810724,
+        "Top": 331.55753006292264,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "de6fb7c733dd481aa9c7766bc205e58c"
+      },
+      {
+        "Id": "c2e88094f8944526ac03ab77fc0c5955",
+        "Title": "Passed",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 791.9274639603516,
+        "Top": -444.63843307359684,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "1ea80e1e0df74cc6b25cc05174ba0651"
+      },
+      {
+        "Id": "b9ce56773b9a4303815b4e386e82cbd4",
+        "Title": "Excluded",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 787.3221929888125,
+        "Top": -176.7305470581931,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "af5b23ff82024779bec4cbcf482f365c"
+      },
+      {
+        "Id": "bf2b7d3cc7bc4e8086b7152a3bb5e7a6",
+        "Title": "report",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 808.3945947786967,
+        "Top": 53.56404676543218,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "92cd929fc31f45619e9e84ae65e803ab"
+      },
+      {
+        "Id": "8daa64efbd454218bd422b7526d71954",
+        "Title": "비차폐 ray",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 486.91452102838525,
+        "Top": 235.91690606837312,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "c11492f837234386a1729d14ce968d25"
+      },
+      {
+        "Id": "f4c7ca64caa34580a09338056a661b1b",
+        "Title": "차폐 ray",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 804.4522162503879,
+        "Top": 234.8117733757291,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "170d94486383494ba4e9ddd875d7227d"
+      },
+      {
+        "Id": "4f28b1fd34694f8aa6b0b7cfd1396770",
+        "Title": "외피 평탄 리스트",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 1572.6519426133143,
+        "Top": -442.2865498058304,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "f9d48f959c2146a8b97a50833ac6e16f"
+      },
+      {
+        "Id": "7118a7dfca7b46aa836b9bffafbe9af1",
+        "Title": "건물별 묶음",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 1850.2444079166673,
+        "Top": -439.99535562835763,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "44a2306fbd5143bfa840d2fba5e17cfd"
+      },
+      {
+        "Id": "e52bd585cb384a9ebc6b442396687a7e",
+        "Title": "report",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 1602.540846892188,
+        "Top": 35.84234666362249,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "a92d8be62c45447c95676bf96f8b1b47"
+      },
+      {
+        "Id": "1ee3691438f54be2bfe1755d776e4bdc",
+        "Title": "버려진 요소 (검증)",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 1837.7572153862614,
+        "Top": 40.84667087505875,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "00ea8d7c5f214d0a8dcdadd47c5624a8"
+      },
+      {
+        "Id": "8d4c33f1d5ff442a958b18dd92204104",
+        "Title": "Passed",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 2579.0281849976564,
+        "Top": -443.2401028459566,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "0daab209554f4c399ca965f41c331a03"
+      },
+      {
+        "Id": "5a900a18d5604417b5ceaa623cc1d276",
+        "Title": "Excluded",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 2834.834386147617,
+        "Top": -442.10307416766,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "0b8dad8e0963497e9ae91a173a52f61f"
+      },
+      {
+        "Id": "614a91ab6c184169a72a748d0b51d163",
+        "Title": "report",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 2582.030111071873,
+        "Top": 39.49317732450368,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "859f09317e244ba2a6fb780301e4b13c"
+      },
+      {
+        "Id": "1e0f992c2f984a1fab10709f361cf3bb",
+        "Title": "법선 시각화 Line",
+        "DescriptionText": null,
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 2836.5443142791073,
+        "Top": 42.42294902939216,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676",
+        "PinnedNode": "91e0b8fc86974a698f2f7894b62140ce"
+      }
+    ],
+    "X": -1271.1773300146667,
+    "Y": 715.0899376320723,
+    "Zoom": 0.7539741877918498
+  }
+}

@@ -1,0 +1,342 @@
+[openstudio.CLI] <-2> Setting Log Level to Debug (-2)
+[openstudio.workflow.OSWorkflow] <Debug> Removing existing run directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/run
+[openstudio.workflow.OSWorkflow] <Debug> Registering that the workflow has started with the adapter
+[openstudio.workflow.OSWorkflow] <Debug> Initialization - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                         Starting State Initialization                          │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Debug> The root_dir for the datapoint is C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources
+[openstudio.workflow.OSWorkflow] <Debug> Removing existing generated files directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/generated_files
+[openstudio.workflow.OSWorkflow] <Debug> Creating generated files directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/generated_files
+[openstudio.workflow.OSWorkflow] <Debug> Removing existing reports directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/reports
+[openstudio.workflow.OSWorkflow] <Info> Attempting to validate the measure workflow
+[openstudio.workflow.OSWorkflow] <Info> Validated the measure workflow
+[openstudio.workflow.OSWorkflow] <Debug> Finding and loading the seed file
+[openstudio.worklow.Util] <Info> Loading OSM model
+[openstudio.worklow.Util] <Info> Reading in OSM model C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/baseline_no_context.osm
+[openstudio.osversion.VersionTranslator] <Debug> Starting translation from Version 3.11.0.
+[openstudio.osversion.VersionTranslator] <Debug> Initial model has 2016 objects.
+[openstudio.osversion.VersionTranslator] <Debug> Final model has 2016 objects in IDF form.
+[utilities.idf.Workspace] <Debug> Workspace::isValid called.
+[openstudio.osversion.VersionTranslator] <Debug> Final model has 2016 objects in Model form.
+[openstudio.workflow.OSWorkflow] <Debug> Initialize the weather file from osw
+[openstudio.workflow.OSWorkflow] <Debug> Search for weather file defined by osw KOR_KG_Seoul-Seongnam.AP.471110_TMYx.2011-2025.epw
+[openstudio.EpwFile] <Warn> Expected 69 design condition fields rather than the 81 fields in the EPW file 'C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/files/KOR_KG_Seoul-Seongnam.AP.471110_TMYx.2011-2025.epw'. Design conditions will not be parsed.
+[openstudio.EpwFile] <Info> Found 3 ground temperature depths in the EPW file 'C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/files/KOR_KG_Seoul-Seongnam.AP.471110_TMYx.2011-2025.epw'
+[openstudio.EpwFile] <Debug> No Daylightings Saving start Date
+[openstudio.EpwFile] <Info> Successive data points (2023-Jan-31 to 2016-Feb-01, ending on line 753) are greater than 1 day apart in EPW file 'C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/files/KOR_KG_Seoul-Seongnam.AP.471110_TMYx.2011-2025.epw'. Data will be treated as typical (TMY)
+[38;2;000;128;000m#######################Returned from State Initialization#######################[0m
+[openstudio.workflow.OSWorkflow] <Debug> OpenStudioMeasures - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                       Starting State OpenStudioMeasures                        │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning to execute OpenStudio Measures
+[openstudio.workflow.OSWorkflow] <Debug> Finding measures of type ModelMeasure
+[openstudio.workflow.OSWorkflow] <Info> Finished applying OpenStudio Measures.
+[openstudio.workflow.OSWorkflow] <Info> Beginning to execute Reporting Measures's Model Output Requests
+[openstudio.workflow.OSWorkflow] <Debug> Finding measures of type ReportingMeasure
+[openstudio.workflow.OSWorkflow] <Info> Finished applying Reporting Measures's Model Output Requests.
+[38;2;000;128;000m#####################Returned from State OpenStudioMeasures#####################[0m
+[openstudio.workflow.OSWorkflow] <Debug> Translator - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                           Starting State Translator                            │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning the translation to IDF
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-1f-02-1f-03-i-w-14', and 'su-s-1f-02-1f-03-i-w-14 Reversed' reference different constructions, choosing 'su-s-1f-02-1f-03-i-w-14''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-05-2f-02-i-w-40', and 'su-e-1f-05-2f-02-i-w-40 Reversed' reference different constructions, choosing 'su-e-1f-05-2f-02-i-w-40''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-07-3f-09-i-c-96 Reversed', and 'su-t-2f-07-3f-09-i-c-96' reference different constructions, choosing 'su-t-2f-07-3f-09-i-c-96''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-01-3f-09-i-w-72 Reversed', and 'su-s-2f-01-3f-09-i-w-72' reference different constructions, choosing 'su-s-2f-01-3f-09-i-w-72''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-01-2f-03-i-w-59 Reversed', and 'su-n-2f-01-2f-03-i-w-59' reference different constructions, choosing 'su-n-2f-01-2f-03-i-w-59''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-02-1f-05-i-w-15', and 'su-e-1f-02-1f-05-i-w-15 Reversed' reference different constructions, choosing 'su-e-1f-02-1f-05-i-w-15''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-01-3f-01-i-w-64 Reversed', and 'su-n-2f-01-3f-01-i-w-64' reference different constructions, choosing 'su-n-2f-01-3f-01-i-w-64''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-3f-05-3f-06-i-w-120', and 'su-e-3f-05-3f-06-i-w-120 Reversed' reference different constructions, choosing 'su-e-3f-05-3f-06-i-w-120''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-05-2f-07-i-w-45 Reversed', and 'su-e-1f-05-2f-07-i-w-45' reference different constructions, choosing 'su-e-1f-05-2f-07-i-w-45''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-03-1f-05-i-w-21', and 'su-e-1f-03-1f-05-i-w-21 Reversed' reference different constructions, choosing 'su-e-1f-03-1f-05-i-w-21''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-04-1f-05-i-w-27', and 'su-e-1f-04-1f-05-i-w-27 Reversed' reference different constructions, choosing 'su-e-1f-04-1f-05-i-w-27''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-1f-01-1f-05-i-w-4 Reversed', and 'su-w-1f-01-1f-05-i-w-4' reference different constructions, choosing 'su-w-1f-01-1f-05-i-w-4''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-05-1f-07-i-w-36', and 'su-e-1f-05-1f-07-i-w-36 Reversed' reference different constructions, choosing 'su-e-1f-05-1f-07-i-w-36''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-1f-05-1f-06-i-w-35', and 'su-e-1f-05-1f-06-i-w-35 Reversed' reference different constructions, choosing 'su-e-1f-05-1f-06-i-w-35''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-01-3f-06-i-w-69 Reversed', and 'su-s-2f-01-3f-06-i-w-69' reference different constructions, choosing 'su-s-2f-01-3f-06-i-w-69''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-1f-01-1f-06-i-w-6', and 'su-s-1f-01-1f-06-i-w-6 Reversed' reference different constructions, choosing 'su-s-1f-01-1f-06-i-w-6''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-06-3f-05-i-w-91', and 'su-n-2f-06-3f-05-i-w-91 Reversed' reference different constructions, choosing 'su-n-2f-06-3f-05-i-w-91''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-01-2f-02-i-f-8', and 'su-t-1f-01-2f-02-i-f-8 Reversed' reference different constructions, choosing 'su-t-1f-01-2f-02-i-f-8''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-01-3f-02-i-w-65 Reversed', and 'su-n-2f-01-3f-02-i-w-65' reference different constructions, choosing 'su-n-2f-01-3f-02-i-w-65''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-2f-05-2f-07-i-w-87', and 'su-e-2f-05-2f-07-i-w-87 Reversed' reference different constructions, choosing 'su-e-2f-05-2f-07-i-w-87''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-06-3f-05-i-c-93', and 'su-t-2f-06-3f-05-i-c-93 Reversed' reference different constructions, choosing 'su-t-2f-06-3f-05-i-c-93''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-06-2f-01-i-c-50', and 'su-t-1f-06-2f-01-i-c-50 Reversed' reference different constructions, choosing 'su-t-1f-06-2f-01-i-c-50''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-1f-04-2f-06-i-w-28', and 'su-n-1f-04-2f-06-i-w-28 Reversed' reference different constructions, choosing 'su-n-1f-04-2f-06-i-w-28''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-3f-01-3f-07-i-w-102', and 'su-e-3f-01-3f-07-i-w-102 Reversed' reference different constructions, choosing 'su-e-3f-01-3f-07-i-w-102''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-3f-03-3f-08-i-w-111', and 'su-e-3f-03-3f-08-i-w-111 Reversed' reference different constructions, choosing 'su-e-3f-03-3f-08-i-w-111''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-01-2f-02-i-w-58 Reversed', and 'su-n-2f-01-2f-02-i-w-58' reference different constructions, choosing 'su-n-2f-01-2f-02-i-w-58''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-e-3f-06-3f-09-i-w-123', and 'su-e-3f-06-3f-09-i-w-123 Reversed' reference different constructions, choosing 'su-e-3f-06-3f-09-i-w-123''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-05-2f-05-i-f-43 Reversed', and 'su-t-1f-05-2f-05-i-f-43' reference different constructions, choosing 'su-t-1f-05-2f-05-i-f-43''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-01-2f-06-i-w-62 Reversed', and 'su-s-2f-01-2f-06-i-w-62' reference different constructions, choosing 'su-s-2f-01-2f-06-i-w-62''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-04-2f-06-i-f-30 Reversed', and 'su-t-1f-04-2f-06-i-f-30' reference different constructions, choosing 'su-t-1f-04-2f-06-i-f-30''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-04-2f-06-i-c-31 Reversed', and 'su-t-1f-04-2f-06-i-c-31' reference different constructions, choosing 'su-t-1f-04-2f-06-i-c-31''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-03-3f-01-i-c-81 Reversed', and 'su-t-2f-03-3f-01-i-c-81' reference different constructions, choosing 'su-t-2f-03-3f-01-i-c-81''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-02-3f-07-i-c-78', and 'su-t-2f-02-3f-07-i-c-78 Reversed' reference different constructions, choosing 'su-t-2f-02-3f-07-i-c-78''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-01-2f-04-i-w-60', and 'su-n-2f-01-2f-04-i-w-60 Reversed' reference different constructions, choosing 'su-n-2f-01-2f-04-i-w-60''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-04-3f-02-i-c-84', and 'su-t-2f-04-3f-02-i-c-84 Reversed' reference different constructions, choosing 'su-t-2f-04-3f-02-i-c-84''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-n-2f-01-3f-07-i-w-70', and 'su-n-2f-01-3f-07-i-w-70 Reversed' reference different constructions, choosing 'su-n-2f-01-3f-07-i-w-70''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-1f-01-2f-02-i-w-7', and 'su-s-1f-01-2f-02-i-w-7 Reversed' reference different constructions, choosing 'su-s-1f-01-2f-02-i-w-7''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-1f-03-1f-04-i-w-20', and 'su-s-1f-03-1f-04-i-w-20 Reversed' reference different constructions, choosing 'su-s-1f-03-1f-04-i-w-20''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-1f-06-1f-07-i-w-48', and 'su-s-1f-06-1f-07-i-w-48 Reversed' reference different constructions, choosing 'su-s-1f-06-1f-07-i-w-48''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-01-2f-05-i-w-61', and 'su-s-2f-01-2f-05-i-w-61 Reversed' reference different constructions, choosing 'su-s-2f-01-2f-05-i-w-61''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-3f-02-3f-04-i-w-107 Reversed', and 'su-s-3f-02-3f-04-i-w-107' reference different constructions, choosing 'su-s-3f-02-3f-04-i-w-107''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-01-2f-07-i-w-63', and 'su-s-2f-01-2f-07-i-w-63 Reversed' reference different constructions, choosing 'su-s-2f-01-2f-07-i-w-63''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-01-3f-05-i-w-68', and 'su-s-2f-01-3f-05-i-w-68 Reversed' reference different constructions, choosing 'su-s-2f-01-3f-05-i-w-68''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-1f-01-1f-05-i-w-5', and 'su-w-1f-01-1f-05-i-w-5 Reversed' reference different constructions, choosing 'su-w-1f-01-1f-05-i-w-5''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-05-2f-01-i-f-39 Reversed', and 'su-t-1f-05-2f-01-i-f-39' reference different constructions, choosing 'su-t-1f-05-2f-01-i-f-39''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-2f-02-3f-07-i-w-76', and 'su-s-2f-02-3f-07-i-w-76 Reversed' reference different constructions, choosing 'su-s-2f-02-3f-07-i-w-76''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-3f-01-3f-03-i-w-101', and 'su-s-3f-01-3f-03-i-w-101 Reversed' reference different constructions, choosing 'su-s-3f-01-3f-03-i-w-101''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-03-2f-01-i-c-23 Reversed', and 'su-t-1f-03-2f-01-i-c-23' reference different constructions, choosing 'su-t-1f-03-2f-01-i-c-23''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-3f-03-3f-06-i-w-110', and 'su-s-3f-03-3f-06-i-w-110 Reversed' reference different constructions, choosing 'su-s-3f-03-3f-06-i-w-110''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-3f-04-3f-05-i-w-115', and 'su-s-3f-04-3f-05-i-w-115 Reversed' reference different constructions, choosing 'su-s-3f-04-3f-05-i-w-115''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-3f-07-3f-08-i-w-128', and 'su-s-3f-07-3f-08-i-w-128 Reversed' reference different constructions, choosing 'su-s-3f-07-3f-08-i-w-128''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-s-3f-08-3f-09-i-w-131', and 'su-s-3f-08-3f-09-i-w-131 Reversed' reference different constructions, choosing 'su-s-3f-08-3f-09-i-w-131''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-1f-05-2f-04-i-w-42 Reversed', and 'su-w-1f-05-2f-04-i-w-42' reference different constructions, choosing 'su-w-1f-05-2f-04-i-w-42''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-01-2f-02-i-c-10', and 'su-t-1f-01-2f-02-i-c-10 Reversed' reference different constructions, choosing 'su-t-1f-01-2f-02-i-c-10''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-1f-05-2f-06-i-w-44', and 'su-w-1f-05-2f-06-i-w-44 Reversed' reference different constructions, choosing 'su-w-1f-05-2f-06-i-w-44''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-01-2f-02-i-f-9', and 'su-t-1f-01-2f-02-i-f-9 Reversed' reference different constructions, choosing 'su-t-1f-01-2f-02-i-f-9''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-02-2f-04-i-c-17', and 'su-t-1f-02-2f-04-i-c-17 Reversed' reference different constructions, choosing 'su-t-1f-02-2f-04-i-c-17''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-02-2f-04-i-f-16', and 'su-t-1f-02-2f-04-i-f-16 Reversed' reference different constructions, choosing 'su-t-1f-02-2f-04-i-f-16''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-03-2f-01-i-f-22', and 'su-t-1f-03-2f-01-i-f-22 Reversed' reference different constructions, choosing 'su-t-1f-03-2f-01-i-f-22''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-04-2f-06-i-f-29', and 'su-t-1f-04-2f-06-i-f-29 Reversed' reference different constructions, choosing 'su-t-1f-04-2f-06-i-f-29''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-06-2f-01-i-f-49', and 'su-t-1f-06-2f-01-i-f-49 Reversed' reference different constructions, choosing 'su-t-1f-06-2f-01-i-f-49''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-05-2f-01-i-f-37', and 'su-t-1f-05-2f-01-i-f-37 Reversed' reference different constructions, choosing 'su-t-1f-05-2f-01-i-f-37''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-05-2f-01-i-f-38', and 'su-t-1f-05-2f-01-i-f-38 Reversed' reference different constructions, choosing 'su-t-1f-05-2f-01-i-f-38''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-05-2f-03-i-f-41', and 'su-t-1f-05-2f-03-i-f-41 Reversed' reference different constructions, choosing 'su-t-1f-05-2f-03-i-f-41''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-07-2f-07-i-c-55', and 'su-t-1f-07-2f-07-i-c-55 Reversed' reference different constructions, choosing 'su-t-1f-07-2f-07-i-c-55''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-1f-07-2f-07-i-f-54', and 'su-t-1f-07-2f-07-i-f-54 Reversed' reference different constructions, choosing 'su-t-1f-07-2f-07-i-f-54''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-01-3f-03-i-f-66', and 'su-t-2f-01-3f-03-i-f-66 Reversed' reference different constructions, choosing 'su-t-2f-01-3f-03-i-f-66''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-01-3f-04-i-f-67', and 'su-t-2f-01-3f-04-i-f-67 Reversed' reference different constructions, choosing 'su-t-2f-01-3f-04-i-f-67''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-01-3f-08-i-f-71', and 'su-t-2f-01-3f-08-i-f-71 Reversed' reference different constructions, choosing 'su-t-2f-01-3f-08-i-f-71''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-02-3f-07-i-f-77', and 'su-t-2f-02-3f-07-i-f-77 Reversed' reference different constructions, choosing 'su-t-2f-02-3f-07-i-f-77''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-05-3f-06-i-c-88', and 'su-t-2f-05-3f-06-i-c-88 Reversed' reference different constructions, choosing 'su-t-2f-05-3f-06-i-c-88''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-t-2f-06-3f-05-i-f-92', and 'su-t-2f-06-3f-05-i-f-92 Reversed' reference different constructions, choosing 'su-t-2f-06-3f-05-i-f-92''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-2f-02-2f-03-i-w-75', and 'su-w-2f-02-2f-03-i-w-75 Reversed' reference different constructions, choosing 'su-w-2f-02-2f-03-i-w-75''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-2f-03-2f-04-i-w-80', and 'su-w-2f-03-2f-04-i-w-80 Reversed' reference different constructions, choosing 'su-w-2f-03-2f-04-i-w-80''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-2f-05-2f-06-i-w-86', and 'su-w-2f-05-2f-06-i-w-86 Reversed' reference different constructions, choosing 'su-w-2f-05-2f-06-i-w-86''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-3f-01-3f-02-i-w-100', and 'su-w-3f-01-3f-02-i-w-100 Reversed' reference different constructions, choosing 'su-w-3f-01-3f-02-i-w-100''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> Surfaces 'su-w-3f-03-3f-04-i-w-109', and 'su-w-3f-03-3f-04-i-w-109 Reversed' reference different constructions, choosing 'su-w-3f-03-3f-04-i-w-109''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-6', and 'op-6 Reversed' reference different constructions, choosing 'op-6''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-14', and 'op-14 Reversed' reference different constructions, choosing 'op-14''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-20 Reversed', and 'op-20' reference different constructions, choosing 'op-20''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-9', and 'op-9 Reversed' reference different constructions, choosing 'op-9''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-22 Reversed', and 'op-22' reference different constructions, choosing 'op-22''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-21', and 'op-21 Reversed' reference different constructions, choosing 'op-21''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-29 Reversed', and 'op-29' reference different constructions, choosing 'op-29''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-8 Reversed', and 'op-8' reference different constructions, choosing 'op-8''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-47', and 'op-47 Reversed' reference different constructions, choosing 'op-47''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-27', and 'op-27 Reversed' reference different constructions, choosing 'op-27''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-26', and 'op-26 Reversed' reference different constructions, choosing 'op-26''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-43 Reversed', and 'op-43' reference different constructions, choosing 'op-43''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-31', and 'op-31 Reversed' reference different constructions, choosing 'op-31''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-2', and 'op-2 Reversed' reference different constructions, choosing 'op-2''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-40', and 'op-40 Reversed' reference different constructions, choosing 'op-40''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SubSurfaces 'op-25', and 'op-25 Reversed' reference different constructions, choosing 'op-25''s construction based on search distance.
+[openstudio.energyplus.ForwardTranslator] <Info> SpaceType Space Type 1 is not referenced by any space, it will not be translated.
+[openstudio.model.SimulationControl] <Debug> You have zonal equipment and design days, and SimulationControl::DoZoneSizingCalculation is defaulted: turning on.
+[openstudio.model.SimulationControl] <Debug> You have AirLoopHVAC(s) and design day(s), and SimulationControl::DoSystemSizingCalculation is defaulted: assuming on.
+[openstudio.model.SimulationControl] <Debug> You have PlantLoop(s) and design days, and SimulationControl::DoPlantSizingCalculation is defaulted: assuming on.
+[openstudio.workflow.OSWorkflow] <Info> Successfully translated to IDF
+[38;2;000;128;000m#########################Returned from State Translator#########################[0m
+[openstudio.workflow.OSWorkflow] <Debug> EnergyPlusMeasures - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                       Starting State EnergyPlusMeasures                        │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning to execute EnergyPlus Measures.
+[openstudio.workflow.OSWorkflow] <Debug> Finding measures of type EnergyPlusMeasure
+[openstudio.workflow.OSWorkflow] <Info> Finished applying EnergyPlus Measures.
+[38;2;000;128;000m#####################Returned from State EnergyPlusMeasures#####################[0m
+[openstudio.workflow.OSWorkflow] <Debug> ModelicaMeasures - selected = false
+[openstudio.workflow.OSWorkflow] <Info> Skipping job ModelicaMeasures
+[openstudio.workflow.OSWorkflow] <Debug> PreProcess - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                           Starting State PreProcess                            │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning to collect EnergyPlus output requests from Reporting measures.
+[openstudio.workflow.OSWorkflow] <Debug> Finding measures of type ReportingMeasure
+[openstudio.workflow.OSWorkflow] <Info> Finished collecting EnergyPlus output requests from Reporting measures.
+[openstudio.workflow.OSWorkflow] <Info> Running EnergyPlus Preprocess
+[openstudio.workflow.OSWorkflow] <Info> Finished preprocess job for EnergyPlus simulation
+[openstudio.workflow.OSWorkflow] <Debug> Saved final IDF as C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/run/in.idf
+[38;2;000;128;000m#########################Returned from State PreProcess#########################[0m
+[openstudio.workflow.OSWorkflow] <Debug> EnergyPlus - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                           Starting State EnergyPlus                            │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.OSWorkflow.prepareEnergyPlusDir] <Debug> Original Directory: C:/openstudioapplication-1.11.0/bin
+[openstudio.OSWorkflow.prepareEnergyPlusDir] <Debug> Changing To run directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/run
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, szPath = 'C:\openstudioapplication-1.11.0\bin\openstudiolib.dll'
+[PathHelpers] <Debug> completeAndNormalize: result = C:/openstudioapplication-1.11.0/bin/openstudiolib.dll
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, found 'C:/openstudioapplication-1.11.0/bin/openstudiolib.dll'
+[ApplicationPathHelpers] <Debug> Searching for EnergyPlus in 'C:/openstudioapplication-1.11.0/EnergyPlus/energyplus.exe'
+[PathHelpers] <Debug> completeAndNormalize: result = C:/openstudioapplication-1.11.0/EnergyPlus/energyplus.exe
+[ApplicationPathHelpers] <Debug> Found EnergyPlus at 'C:/openstudioapplication-1.11.0/EnergyPlus/energyplus.exe'
+[PathHelpers] <Debug> completeAndNormalize: result = C:/openstudioapplication-1.11.0/EnergyPlus/energyplus.exe
+[openstudio.OSWorkflow.prepareEnergyPlusDir] <Info> EnergyPlus executable path is C:/openstudioapplication-1.11.0/EnergyPlus/energyplus.exe
+[openstudio.OSWorkflow.prepareEnergyPlusDir] <Info> ExpandObjects executable path is C:/openstudioapplication-1.11.0/EnergyPlus/ExpandObjects.exe
+[openstudio.workflow.OSWorkflow] <Info> Starting simulation in run directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/run
+[openstudio.workflow.OSWorkflow] <Info> Running command '"C:/openstudioapplication-1.11.0\EnergyPlus\ExpandObjects.exe"'
+ExpandObjects Started.
+No expanded file generated.
+ExpandObjects Finished with Error(s). Time:     0.109
+[openstudio.workflow.OSWorkflow] <Info> Running command '"C:/openstudioapplication-1.11.0\EnergyPlus\energyplus.exe" in.idf'
+EnergyPlus Starting
+EnergyPlus, Version 25.2.0-cf7368216c, YMD=2026.05.23 23:57
+Initializing Response Factors
+Calculating CTFs for "CON-4INREINFORCED-CONCRETECEILING"
+Calculating CTFs for "CON-PASSIVEFLOORNOINSULATIONCARPETORHARDWOOD"
+Calculating CTFs for "CON-R-0METALFRAMEWALL"
+Calculating CTFs for "CON-R-13WOODFRAMEWALL"
+Calculating CTFs for "CON-R-20OVERROOFDECK-COOLROOF"
+Calculating CTFs for "CON-WOODEN"
+Calculating CTFs for "EXTSLABCARPET 4IN CLIMATEZONE 1-8"
+Initializing Window Optical Properties
+Initializing Solar Calculations
+Allocate Solar Module Arrays
+Initializing Zone and Enclosure Report Variables
+Initializing Surface (Shading) Report Variables
+Computing Interior Solar Absorption Factors
+Determining Shadowing Combinations
+Computing Window Shade Absorption Factors
+Proceeding with Initializing Solar Calculations
+Initializing Surfaces
+Initializing Outdoor environment for Surfaces
+Setting up Surface Reporting Variables
+Initializing Temperature and Flux Histories
+Initializing Window Shading
+Computing Interior Absorption Factors
+Computing Interior Diffuse Solar Absorption Factors
+Initializing Solar Heat Gains
+Initializing Internal Heat Gains
+Initializing Interior Solar Distribution
+Initializing Interior Convection Coefficients
+Gathering Information for Predefined Reporting
+Completed Initializing Surface Heat Balance
+Calculate Outside Surface Heat Balance
+Calculate Inside Surface Heat Balance
+Calculate Air Heat Balance
+Initializing HVAC
+Warming up
+Warming up
+Warming up
+Performing Zone Sizing Simulation
+...for Sizing Period: #1 SEOUL-SEONGNAM ANN CLG .4% CONDNS DB=>MWB
+Warming up
+Warming up
+Warming up
+Performing Zone Sizing Simulation
+...for Sizing Period: #2 SEOUL-SEONGNAM ANN HTG 99.6% CONDNS DB
+Calculating System sizing
+...for Sizing Period: #1 SEOUL-SEONGNAM ANN CLG .4% CONDNS DB=>MWB
+Calculating System sizing
+...for Sizing Period: #2 SEOUL-SEONGNAM ANN HTG 99.6% CONDNS DB
+Adjusting Air System Sizing
+Adjusting Standard 62.1 Ventilation Sizing
+Initializing Simulation
+Reporting Surfaces
+Beginning Primary Simulation
+Initializing New Environment Parameters
+Warming up {1}
+Warming up {2}
+Warming up {3}
+Starting Simulation at 07/21 for SEOUL-SEONGNAM ANN CLG .4% CONDNS DB=>MWB
+Initializing New Environment Parameters
+Warming up {1}
+Warming up {2}
+Warming up {3}
+Warming up {4}
+Warming up {5}
+Starting Simulation at 01/21 for SEOUL-SEONGNAM ANN HTG 99.6% CONDNS DB
+Initializing New Environment Parameters
+Warming up {1}
+Warming up {2}
+Warming up {3}
+Warming up {4}
+Warming up {5}
+Starting Simulation at 01/01/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=01/21/2006
+Continuing Simulation at 01/21/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=02/10/2006
+Continuing Simulation at 02/10/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=03/02/2006
+Continuing Simulation at 03/02/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=03/22/2006
+Continuing Simulation at 03/22/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=04/11/2006
+Continuing Simulation at 04/11/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=05/01/2006
+Continuing Simulation at 05/01/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=05/21/2006
+Continuing Simulation at 05/21/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=06/10/2006
+Continuing Simulation at 06/10/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=06/30/2006
+Continuing Simulation at 06/30/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=07/20/2006
+Continuing Simulation at 07/20/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=08/09/2006
+Continuing Simulation at 08/09/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=08/29/2006
+Continuing Simulation at 08/29/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=09/18/2006
+Continuing Simulation at 09/18/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=10/08/2006
+Continuing Simulation at 10/08/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=10/28/2006
+Continuing Simulation at 10/28/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=11/17/2006
+Continuing Simulation at 11/17/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=12/07/2006
+Continuing Simulation at 12/07/2006 for RUN PERIOD 1
+Updating Shadowing Calculations, Start Date=12/27/2006
+Continuing Simulation at 12/27/2006 for RUN PERIOD 1
+Writing tabular output file results using HTML format.
+Computing Life Cycle Costs and Reporting
+Writing final SQL reports
+EnergyPlus Run Time=00hr 00min 14.43sec
+EnergyPlus Completed Successfully.
+[openstudio.workflow.OSWorkflow] <Info> EnergyPlus returned '0'
+RunEnergyPlus: Completed Successfully with [38;2;255;000;000m0 Fatal Errors, [0m[38;2;255;165;000m0 Severe Errors, [0m[38;2;255;255;000m34 Warnings.[0m
+[openstudio.workflow.OSWorkflow] <Info> EnergyPlus finished with 33 warnings and 0 severe errors
+[openstudio.OSWorkflow.prepareEnergyPlusDir] <Info> Removing any copied EnergyPlus files
+[openstudio.OSWorkflow.prepareEnergyPlusDir] <Debug> Changing Current Directory back to: C:/openstudioapplication-1.11.0/bin
+[38;2;000;128;000m#########################Returned from State EnergyPlus#########################[0m
+[openstudio.workflow.OSWorkflow] <Debug> Modelica - selected = false
+[openstudio.workflow.OSWorkflow] <Info> Skipping job Modelica
+[openstudio.workflow.OSWorkflow] <Debug> ReportingMeasures - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                        Starting State ReportingMeasures                        │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning to execute Reporting Measures.
+[openstudio.workflow.OSWorkflow] <Debug> Finding measures of type ReportingMeasure
+[openstudio.workflow.OSWorkflow] <Info> Finished applying Reporting Measures.
+[38;2;000;128;000m#####################Returned from State ReportingMeasures######################[0m
+[openstudio.workflow.OSWorkflow] <Debug> PostProcess - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                           Starting State PostProcess                           │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Gathering reports
+[openstudio.workflow.Util] <Info> Run directory: C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/run
+[openstudio.workflow.Util] <Info> Reports directoryC:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources
+[openstudio.workflow.Util] <Info> Saving EnergyPlus HTML report to C:/Users/USER/AppData/Local/Temp/osmodel-ac9b-8afc-a1f4-7d5d-1779548263-0/resources/reports/eplustbl.html
+[openstudio.workflow.OSWorkflow] <Info> Finished gathering reports
+[38;2;000;128;000m########################Returned from State PostProcess#########################[0m
+[openstudio.workflow.OSWorkflow] <Debug> Cleanup - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                             Starting State Cleanup                             │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning cleanup of the run directory
+[openstudio.workflow.OSWorkflow] <Info> Finished cleanup of the run directory
+[38;2;000;128;000m##########################Returned from State Cleanup###########################[0m

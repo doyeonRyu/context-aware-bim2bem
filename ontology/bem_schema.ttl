@@ -1,0 +1,158 @@
+@prefix bot: <https://w3id.org/bot#> .
+@prefix ibe: <urn:ontology:ibe#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bem: <urn:ontology:bem#> .
+
+bem:Ontology a owl:Ontology ;
+    rdfs:label "BEM Ontology"@en ;
+    rdfs:comment "Ontology module for OpenStudio/EnergyPlus model linkage, simulation scenarios, and summary results."@en ;
+    owl:imports <https://w3id.org/bot> ,
+        <urn:ontology:ibe> .
+
+bem:EnergyModel a owl:Class ;
+    rdfs:label "Energy Model"@en .
+
+bem:OpenStudioModel a owl:Class ;
+    rdfs:subClassOf bem:EnergyModel ;
+    rdfs:label "OpenStudio Model"@en .
+
+bem:ShadingMapping a owl:Class ;
+    rdfs:label "Shading Mapping"@en .
+
+bem:ShadingConstruction a owl:Class ;
+    rdfs:label "Shading Construction"@en .
+
+bem:TransmittanceSchedule a owl:Class ;
+    rdfs:label "Transmittance Schedule"@en .
+
+bem:SimulationScenario a owl:Class ;
+    rdfs:label "Simulation Scenario"@en .
+
+bem:SimulationResult a owl:Class ;
+    rdfs:label "Simulation Result"@en .
+
+bem:ResultMetric a owl:Class ;
+    rdfs:label "Result Metric"@en ;
+    rdfs:comment "A summary KPI stored in TTL while detailed time-series remain outside RDF."@en .
+
+bem:hasEnergyModel a owl:ObjectProperty ;
+    rdfs:domain bot:Building ;
+    rdfs:range bem:EnergyModel ;
+    rdfs:label "has energy model"@en .
+
+bem:representsBuilding a owl:ObjectProperty ;
+    rdfs:domain bem:EnergyModel ;
+    rdfs:range bot:Building ;
+    rdfs:label "represents building"@en .
+
+bem:hasShadingMapping a owl:ObjectProperty ;
+    rdfs:domain bem:OpenStudioModel ;
+    rdfs:range bem:ShadingMapping ;
+    rdfs:label "has shading mapping"@en .
+
+bem:derivedFromContextSurface a owl:ObjectProperty ;
+    rdfs:domain bem:ShadingMapping ;
+    rdfs:range ibe:ContextSurface ;
+    rdfs:label "derived from context surface"@en .
+
+bem:usesShadingConstruction a owl:ObjectProperty ;
+    rdfs:domain bem:ShadingMapping ;
+    rdfs:range bem:ShadingConstruction ;
+    rdfs:label "uses shading construction"@en .
+
+bem:usesTransmittanceSchedule a owl:ObjectProperty ;
+    rdfs:domain bem:ShadingMapping ;
+    rdfs:range bem:TransmittanceSchedule ;
+    rdfs:label "uses transmittance schedule"@en .
+
+bem:hasSimulationScenario a owl:ObjectProperty ;
+    rdfs:domain bem:EnergyModel ;
+    rdfs:range bem:SimulationScenario ;
+    rdfs:label "has simulation scenario"@en .
+
+bem:usesWeatherLocation a owl:ObjectProperty ;
+    rdfs:domain bem:SimulationScenario ;
+    rdfs:range ibe:WeatherLocation ;
+    rdfs:label "uses weather location"@en .
+
+bem:hasSimulationResult a owl:ObjectProperty ;
+    rdfs:domain bem:SimulationScenario ;
+    rdfs:range bem:SimulationResult ;
+    rdfs:label "has simulation result"@en .
+
+bem:hasMetric a owl:ObjectProperty ;
+    rdfs:domain bem:SimulationResult ;
+    rdfs:range bem:ResultMetric ;
+    rdfs:label "has metric"@en .
+
+bem:generatedFromModel a owl:ObjectProperty ;
+    rdfs:domain bem:SimulationResult ;
+    rdfs:range bem:EnergyModel ;
+    rdfs:label "generated from model"@en .
+
+bem:modelPath a owl:DatatypeProperty ;
+    rdfs:domain bem:OpenStudioModel ;
+    rdfs:range xsd:string ;
+    rdfs:label "model path"@en .
+
+bem:osmObjectType a owl:DatatypeProperty ;
+    rdfs:domain bem:ShadingMapping ;
+    rdfs:range xsd:string ;
+    rdfs:label "osm object type"@en .
+
+bem:osmObjectName a owl:DatatypeProperty ;
+    rdfs:domain bem:ShadingMapping ;
+    rdfs:range xsd:string ;
+    rdfs:label "osm object name"@en .
+
+bem:osmHandle a owl:DatatypeProperty ;
+    rdfs:domain bem:ShadingMapping ;
+    rdfs:range xsd:string ;
+    rdfs:label "osm handle"@en .
+
+bem:constructionName a owl:DatatypeProperty ;
+    rdfs:domain bem:ShadingConstruction ;
+    rdfs:range xsd:string ;
+    rdfs:label "construction name"@en .
+
+bem:scheduleName a owl:DatatypeProperty ;
+    rdfs:domain bem:TransmittanceSchedule ;
+    rdfs:range xsd:string ;
+    rdfs:label "schedule name"@en .
+
+bem:scenarioLabel a owl:DatatypeProperty ;
+    rdfs:domain bem:SimulationScenario ;
+    rdfs:range xsd:string ;
+    rdfs:label "scenario label"@en .
+
+bem:runTimestamp a owl:DatatypeProperty ;
+    rdfs:domain bem:SimulationResult ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "run timestamp"@en .
+
+bem:sqlFilePath a owl:DatatypeProperty ;
+    rdfs:domain bem:SimulationResult ;
+    rdfs:range xsd:string ;
+    rdfs:label "sql file path"@en .
+
+bem:duckdbTableName a owl:DatatypeProperty ;
+    rdfs:domain bem:SimulationResult ;
+    rdfs:range xsd:string ;
+    rdfs:label "duckdb table name"@en .
+
+bem:metricName a owl:DatatypeProperty ;
+    rdfs:domain bem:ResultMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "metric name"@en .
+
+bem:metricUnit a owl:DatatypeProperty ;
+    rdfs:domain bem:ResultMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "metric unit"@en .
+
+bem:metricValue a owl:DatatypeProperty ;
+    rdfs:domain bem:ResultMetric ;
+    rdfs:range xsd:double ;
+    rdfs:label "metric value"@en .

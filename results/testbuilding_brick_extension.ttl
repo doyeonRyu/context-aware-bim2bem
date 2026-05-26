@@ -1,0 +1,818 @@
+@prefix bem: <urn:ontology:bem#> .
+@prefix bot: <https://w3id.org/bot#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix ibe: <urn:ontology:ibe#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sb: <urn:ontology:testbuilding#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sb:SampleSite a bot:Site ;
+    rdfs:label "TestBuilding Site"@en ;
+    bot:hasBuilding sb:TestBuilding ;
+    ibe:hasContextElement sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402,
+        sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 ;
+    ibe:hasWeatherLocation sb:SeongnamWeather .
+
+sb:TestBuildingKnowledgeGraph a owl:Ontology ;
+    rdfs:label "TestBuilding Knowledge Graph Seed"@en ;
+    rdfs:comment "Seed instance graph aligned to Brick, BOT, IBE, and BEM. Context surfaces and simulation results are added later."@en ;
+    owl:imports <https://brickschema.org/schema/Brick>,
+        <https://w3id.org/bot>,
+        <urn:ontology:bem>,
+        <urn:ontology:ibe> .
+
+sb:BaselineOpenStudioModel a bem:OpenStudioModel ;
+    rdfs:label "Baseline OpenStudio Model"@en ;
+    bem:hasShadingMapping sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402,
+        sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 ;
+    bem:hasSimulationScenario sb:BaselineScenario ;
+    bem:modelPath "osm/baseline_no_context.osm" ;
+    bem:representsBuilding sb:TestBuilding .
+
+sb:BaselineScenario a bem:SimulationScenario ;
+    rdfs:label "Baseline Scenario"@en ;
+    bem:scenarioLabel "baseline_no_context" ;
+    bem:usesWeatherLocation sb:SeongnamWeather .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad a ibe:GeometricProfile ;
+    rdfs:label "Brick Common (Brick) Walls #357037 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 4.555597e+02 ;
+    ibe:normalVector "(-1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.814373,15.861253,0.000000);(25.814373,-9.447617,0.000000);(25.814373,-9.447617,18.000000);(25.814373,15.861253,18.000000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357076 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,7.236253,5.004732);(25.713373,14.736253,5.004732);(25.713373,14.736253,7.004732);(25.713373,7.236253,7.004732)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357077 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,7.236253,1.100000);(25.713373,14.736253,1.100000);(25.713373,14.736253,3.100000);(25.713373,7.236253,3.100000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357078 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,-8.922617,0.905694);(25.713373,-1.422617,0.905694);(25.713373,-1.422617,2.905694);(25.713373,-8.922617,2.905694)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357079 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,-8.922617,4.942049);(25.713373,-1.422617,4.942049);(25.713373,-1.422617,6.942049);(25.713373,-8.922617,6.942049)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 1) Windows #357080 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,5.336253,12.305000);(25.713373,15.336253,12.305000);(25.713373,15.336253,14.305000);(25.713373,5.336253,14.305000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 1) Windows #357081 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,-9.022617,12.305000);(25.713373,0.977383,12.305000);(25.713373,0.977383,14.305000);(25.713373,-9.022617,14.305000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 1) Windows #357082 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2e+01 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(25.713373,-1.588747,8.892380);(25.713373,8.411253,8.892380);(25.713373,8.411253,10.892380);(25.713373,-1.588747,10.892380)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9 a ibe:GeometricProfile ;
+    rdfs:label "Concrete Cast In Situ (Concrete - 50mm) Walls #357337 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 4.555596e+02 ;
+    ibe:normalVector "(0.000000, -1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-65.041665,8.290329,0.000000);(-39.732796,8.290329,0.000000);(-39.732796,8.290329,18.000000);(-65.041665,8.290329,18.000000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc a ibe:GeometricProfile ;
+    rdfs:label "Concrete Cast In Situ (Concrete - 50mm) Walls #357340 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2.820312e+02 ;
+    ibe:normalVector "(1.000000, 0.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-39.732796,8.290329,0.000000);(-39.732796,23.915329,0.000000);(-39.732796,23.915329,18.050000);(-39.732796,8.290329,18.050000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357373 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-56.416665,8.264329,5.004732);(-63.916665,8.264329,5.004732);(-63.916665,8.264329,7.004732);(-56.416665,8.264329,7.004732)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357374 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-56.416665,8.264329,1.100000);(-63.916665,8.264329,1.100000);(-63.916665,8.264329,3.100000);(-56.416665,8.264329,3.100000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357375 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-40.257796,8.264329,0.905694);(-47.757796,8.264329,0.905694);(-47.757796,8.264329,2.905694);(-40.257796,8.264329,2.905694)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 2) Windows #357376 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 1.5e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-40.257796,8.264329,4.942049);(-47.757796,8.264329,4.942049);(-47.757796,8.264329,6.942049);(-40.257796,8.264329,6.942049)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 1) Windows #357377 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-54.516665,8.264329,12.305000);(-64.516665,8.264329,12.305000);(-64.516665,8.264329,14.305000);(-54.516665,8.264329,14.305000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 1) Windows #357378 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-40.157796,8.264329,12.305000);(-50.157796,8.264329,12.305000);(-50.157796,8.264329,14.305000);(-40.157796,8.264329,14.305000)" .
+
+sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 a ibe:GeometricProfile ;
+    rdfs:label "Glass (window 1) Windows #357379 geometry" ;
+    ibe:coordinateSystem "{'system': 'TrueNorth', 'units': 'm'}" ;
+    ibe:grossArea 2e+01 ;
+    ibe:normalVector "(0.000000, 1.000000, 0.000000)" ;
+    ibe:units "m" ;
+    ibe:vertexCoordinates "(-47.591665,8.264329,8.892380);(-57.591665,8.264329,8.892380);(-57.591665,8.264329,10.892380);(-47.591665,8.264329,10.892380)" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357076" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d4" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357077" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d5" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357078" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d6" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357079" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d7" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 1) Windows #357080" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d8" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 1) Windows #357081" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d9" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da a ibe:OpeningElement ;
+    rdfs:label "Glass (window 1) Windows #357082" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572da" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357373" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573fd" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357374" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573fe" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357375" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573ff" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 2) Windows #357376" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057400" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 1) Windows #357377" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057401" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 1) Windows #357378" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057402" .
+
+sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 a ibe:OpeningElement ;
+    rdfs:label "Glass (window 1) Windows #357379" ;
+    ibe:hostSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 ;
+    ibe:openingType "Window" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057403" .
+
+sb:OpticalProfile_brick_0_2800_0_3200_0_9500_0_0000 a ibe:MaterialOpticalProfile ;
+    rdfs:label "brick optical profile" ;
+    ibe:materialName "brick" ;
+    ibe:solarReflectance 2.8e-01 ;
+    ibe:thermalAbsorptance 9.5e-01 ;
+    ibe:transmittance 0e+00 ;
+    ibe:visibleReflectance 3.2e-01 .
+
+sb:ResultMetric_baseline_annual_electricity a bem:ResultMetric ;
+    rdfs:label "baseline annual electricity" ;
+    bem:metricName "annual electricity" ;
+    bem:metricUnit "kWh" ;
+    bem:metricValue 1.843559e+05 .
+
+sb:ResultMetric_baseline_annual_gas a bem:ResultMetric ;
+    rdfs:label "baseline annual gas" ;
+    bem:metricName "annual gas" ;
+    bem:metricUnit "Nm3" ;
+    bem:metricValue 1.208284e+04 .
+
+sb:ResultMetric_baseline_peak_cooling a bem:ResultMetric ;
+    rdfs:label "baseline peak cooling design load" ;
+    bem:metricName "peak cooling design load" ;
+    bem:metricUnit "W" ;
+    bem:metricValue 1.032875e+04 .
+
+sb:ResultMetric_baseline_peak_heating a bem:ResultMetric ;
+    rdfs:label "baseline peak heating design load" ;
+    bem:metricName "peak heating design load" ;
+    bem:metricUnit "W" ;
+    bem:metricValue 1.026628e+04 .
+
+sb:ResultMetric_framework_context_annual_electricity a bem:ResultMetric ;
+    rdfs:label "framework_context annual electricity" ;
+    bem:metricName "annual electricity" ;
+    bem:metricUnit "kWh" ;
+    bem:metricValue 1.573198e+05 .
+
+sb:ResultMetric_framework_context_annual_gas a bem:ResultMetric ;
+    rdfs:label "framework_context annual gas" ;
+    bem:metricName "annual gas" ;
+    bem:metricUnit "Nm3" ;
+    bem:metricValue 1.216742e+04 .
+
+sb:ResultMetric_framework_context_peak_cooling a bem:ResultMetric ;
+    rdfs:label "framework_context peak cooling design load" ;
+    bem:metricName "peak cooling design load" ;
+    bem:metricUnit "W" ;
+    bem:metricValue 9.43811e+03 .
+
+sb:ResultMetric_framework_context_peak_heating a bem:ResultMetric ;
+    rdfs:label "framework_context peak heating design load" ;
+    bem:metricName "peak heating design load" ;
+    bem:metricUnit "W" ;
+    bem:metricValue 1.024163e+04 .
+
+sb:ResultMetric_manual_context_geometry_annual_electricity a bem:ResultMetric ;
+    rdfs:label "manual_context_geometry annual electricity" ;
+    bem:metricName "annual electricity" ;
+    bem:metricUnit "kWh" ;
+    bem:metricValue 1.671113e+05 .
+
+sb:ResultMetric_manual_context_geometry_annual_gas a bem:ResultMetric ;
+    rdfs:label "manual_context_geometry annual gas" ;
+    bem:metricName "annual gas" ;
+    bem:metricUnit "Nm3" ;
+    bem:metricValue 1.24007e+04 .
+
+sb:ResultMetric_manual_context_geometry_peak_cooling a bem:ResultMetric ;
+    rdfs:label "manual_context_geometry peak cooling design load" ;
+    bem:metricName "peak cooling design load" ;
+    bem:metricUnit "W" ;
+    bem:metricValue 9.84027e+03 .
+
+sb:ResultMetric_manual_context_geometry_peak_heating a bem:ResultMetric ;
+    rdfs:label "manual_context_geometry peak heating design load" ;
+    bem:metricName "peak heating design load" ;
+    bem:metricUnit "W" ;
+    bem:metricValue 1.024303e+04 .
+
+sb:Scenario_baseline a bem:SimulationScenario ;
+    rdfs:label "baseline Scenario" ;
+    bem:hasSimulationResult sb:SimulationResult_baseline ;
+    bem:scenarioLabel "baseline" ;
+    bem:usesWeatherLocation sb:SeongnamWeather .
+
+sb:Scenario_framework_context a bem:SimulationScenario ;
+    rdfs:label "framework_context Scenario" ;
+    bem:hasSimulationResult sb:SimulationResult_framework_context ;
+    bem:scenarioLabel "framework_context" ;
+    bem:usesWeatherLocation sb:SeongnamWeather .
+
+sb:Scenario_manual_context_geometry a bem:SimulationScenario ;
+    rdfs:label "manual_context_geometry Scenario" ;
+    bem:hasSimulationResult sb:SimulationResult_manual_context_geometry ;
+    bem:scenarioLabel "manual_context_geometry" ;
+    bem:usesWeatherLocation sb:SeongnamWeather .
+
+sb:ShadingConstruction_brick_0_2800_0_3200_0_9500_0_0000 a bem:ShadingConstruction ;
+    rdfs:label "brick shading construction" ;
+    bem:constructionName "brick_Shade_Construction_brick_0_2800_0_3200_0_9500_0_0000" .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad a bem:ShadingMapping ;
+    rdfs:label "Brick Common (Brick) Walls #357037 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572ad" ;
+    bem:osmObjectName "Brick Common (Brick) Walls #357037" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_brick_0_2800_0_3200_0_9500_0_0000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357076 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d4" ;
+    bem:osmObjectName "Glass (window 2) Windows #357076" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357077 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d5" ;
+    bem:osmObjectName "Glass (window 2) Windows #357077" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357078 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d6" ;
+    bem:osmObjectName "Glass (window 2) Windows #357078" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357079 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d7" ;
+    bem:osmObjectName "Glass (window 2) Windows #357079" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 1) Windows #357080 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d8" ;
+    bem:osmObjectName "Glass (window 1) Windows #357080" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 1) Windows #357081 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d9" ;
+    bem:osmObjectName "Glass (window 1) Windows #357081" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da a bem:ShadingMapping ;
+    rdfs:label "Glass (window 1) Windows #357082 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572da" ;
+    bem:osmObjectName "Glass (window 1) Windows #357082" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9 a bem:ShadingMapping ;
+    rdfs:label "Concrete Cast In Situ (Concrete - 50mm) Walls #357337 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573d9" ;
+    bem:osmObjectName "Concrete Cast In Situ (Concrete - 50mm) Walls #357337" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_concrete_0_4100_0_4900_0_9500_0_0000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc a bem:ShadingMapping ;
+    rdfs:label "Concrete Cast In Situ (Concrete - 50mm) Walls #357340 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573dc" ;
+    bem:osmObjectName "Concrete Cast In Situ (Concrete - 50mm) Walls #357340" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_concrete_0_4100_0_4900_0_9500_0_0000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357373 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573fd" ;
+    bem:osmObjectName "Glass (window 2) Windows #357373" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357374 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573fe" ;
+    bem:osmObjectName "Glass (window 2) Windows #357374" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357375 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573ff" ;
+    bem:osmObjectName "Glass (window 2) Windows #357375" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 2) Windows #357376 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057400" ;
+    bem:osmObjectName "Glass (window 2) Windows #357376" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 1) Windows #357377 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057401" ;
+    bem:osmObjectName "Glass (window 1) Windows #357377" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 1) Windows #357378 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057402" ;
+    bem:osmObjectName "Glass (window 1) Windows #357378" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:ShadingMapping_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 a bem:ShadingMapping ;
+    rdfs:label "Glass (window 1) Windows #357379 shading mapping" ;
+    bem:derivedFromContextSurface sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 ;
+    bem:osmHandle "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057403" ;
+    bem:osmObjectName "Glass (window 1) Windows #357379" ;
+    bem:osmObjectType "OS:ShadingSurface" ;
+    bem:usesShadingConstruction sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 ;
+    bem:usesTransmittanceSchedule sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 .
+
+sb:SimulationResult_baseline a bem:SimulationResult ;
+    rdfs:label "baseline Simulation Result" ;
+    bem:generatedFromModel sb:OpenStudioModel_baseline ;
+    bem:hasMetric sb:ResultMetric_baseline_annual_electricity,
+        sb:ResultMetric_baseline_annual_gas,
+        sb:ResultMetric_baseline_peak_cooling,
+        sb:ResultMetric_baseline_peak_heating ;
+    bem:runTimestamp "2026-05-24T09:28:49.675530+00:00"^^xsd:dateTime ;
+    bem:sqlFilePath "/mnt/c/Users/USER/Desktop/SampleBuilding-Revit_OpenStudio_test/osm/baseline_no_context/run/eplusout.sql" .
+
+sb:SimulationResult_framework_context a bem:SimulationResult ;
+    rdfs:label "framework_context Simulation Result" ;
+    bem:generatedFromModel sb:OpenStudioModel_framework_context ;
+    bem:hasMetric sb:ResultMetric_framework_context_annual_electricity,
+        sb:ResultMetric_framework_context_annual_gas,
+        sb:ResultMetric_framework_context_peak_cooling,
+        sb:ResultMetric_framework_context_peak_heating ;
+    bem:runTimestamp "2026-05-24T09:29:03.462540+00:00"^^xsd:dateTime ;
+    bem:sqlFilePath "/mnt/c/Users/USER/Desktop/SampleBuilding-Revit_OpenStudio_test/osm/framework_context_enriched/run/eplusout.sql" .
+
+sb:SimulationResult_manual_context_geometry a bem:SimulationResult ;
+    rdfs:label "manual_context_geometry Simulation Result" ;
+    bem:generatedFromModel sb:OpenStudioModel_manual_context_geometry ;
+    bem:hasMetric sb:ResultMetric_manual_context_geometry_annual_electricity,
+        sb:ResultMetric_manual_context_geometry_annual_gas,
+        sb:ResultMetric_manual_context_geometry_peak_cooling,
+        sb:ResultMetric_manual_context_geometry_peak_heating ;
+    bem:runTimestamp "2026-05-24T09:28:56.856951+00:00"^^xsd:dateTime ;
+    bem:sqlFilePath "/mnt/c/Users/USER/Desktop/SampleBuilding-Revit_OpenStudio_test/osm/manual_context_geometry/run/eplusout.sql" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad a ibe:ContextSurface ;
+    rdfs:label "Brick Common (Brick) Walls #357037" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWall" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572ad ;
+    ibe:hasOpticalProfile sb:OpticalProfile_brick_0_2800_0_3200_0_9500_0_0000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572ad" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9 a ibe:ContextSurface ;
+    rdfs:label "Concrete Cast In Situ (Concrete - 50mm) Walls #357337" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWall" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573d9 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_concrete_0_4100_0_4900_0_9500_0_0000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573d9" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc a ibe:ContextSurface ;
+    rdfs:label "Concrete Cast In Situ (Concrete - 50mm) Walls #357340" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWall" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573dc ;
+    ibe:hasOpticalProfile sb:OpticalProfile_concrete_0_4100_0_4900_0_9500_0_0000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573dc" ;
+    ibe:surfaceRole "Site" .
+
+sb:OpenStudioModel_baseline a bem:OpenStudioModel ;
+    rdfs:label "baseline OpenStudio Model" ;
+    bem:hasSimulationScenario sb:Scenario_baseline ;
+    bem:modelPath "/mnt/c/Users/USER/Desktop/SampleBuilding-Revit_OpenStudio_test/osm/baseline_no_context.osm" ;
+    bem:representsBuilding sb:TestBuilding .
+
+sb:OpenStudioModel_framework_context a bem:OpenStudioModel ;
+    rdfs:label "framework_context OpenStudio Model" ;
+    bem:hasSimulationScenario sb:Scenario_framework_context ;
+    bem:modelPath "/mnt/c/Users/USER/Desktop/SampleBuilding-Revit_OpenStudio_test/osm/framework_context_enriched.osm" ;
+    bem:representsBuilding sb:TestBuilding .
+
+sb:OpenStudioModel_manual_context_geometry a bem:OpenStudioModel ;
+    rdfs:label "manual_context_geometry OpenStudio Model" ;
+    bem:hasSimulationScenario sb:Scenario_manual_context_geometry ;
+    bem:modelPath "/mnt/c/Users/USER/Desktop/SampleBuilding-Revit_OpenStudio_test/osm/manual_context_geometry.osm" ;
+    bem:representsBuilding sb:TestBuilding .
+
+sb:OpticalProfile_concrete_0_4100_0_4900_0_9500_0_0000 a ibe:MaterialOpticalProfile ;
+    rdfs:label "concrete optical profile" ;
+    ibe:materialName "concrete" ;
+    ibe:solarReflectance 4.1e-01 ;
+    ibe:thermalAbsorptance 9.5e-01 ;
+    ibe:transmittance 0e+00 ;
+    ibe:visibleReflectance 4.9e-01 .
+
+sb:ShadingConstruction_concrete_0_4100_0_4900_0_9500_0_0000 a bem:ShadingConstruction ;
+    rdfs:label "concrete shading construction" ;
+    bem:constructionName "concrete_Shade_Construction_concrete_0_4100_0_4900_0_9500_0_0000" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357076" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d4 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d4" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357077" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d5 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d5" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357078" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d6 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d6" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357079" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d7 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d7" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 1) Windows #357080" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d8 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d8" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 1) Windows #357081" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572d9 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572d9" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da a ibe:ContextSurface ;
+    rdfs:label "Glass (window 1) Windows #357082" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000572da ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000572da" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357373" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fd ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573fd" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357374" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573fe ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573fe" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357375" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_000573ff ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-000573ff" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 2) Windows #357376" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057400 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057400" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 1) Windows #357377" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057401 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057401" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 1) Windows #357378" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057402 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057402" ;
+    ibe:surfaceRole "Site" .
+
+sb:ContextSurface_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 a ibe:ContextSurface ;
+    rdfs:label "Glass (window 1) Windows #357379" ;
+    ibe:affectsBuilding sb:TestBuilding ;
+    ibe:contextCategory "ContextWindow" ;
+    ibe:hasGeometry sb:Geometry_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 ;
+    ibe:hasOpeningElement sb:Opening_86cf50e8_36d3_48fb_bea3_60d16dd69462_00057403 ;
+    ibe:hasOpticalProfile sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 ;
+    ibe:sourceSystem "Revit-MCP" ;
+    ibe:stableId "86cf50e8-36d3-48fb-bea3-60d16dd69462-00057403" ;
+    ibe:surfaceRole "Site" .
+
+sb:SeongnamWeather a ibe:WeatherLocation ;
+    rdfs:label "Seongnam Weather Location"@en ;
+    ibe:cityName "Seongnam" ;
+    ibe:countryName "Republic of Korea" ;
+    ibe:elevation 1.7e+01 ;
+    ibe:epwFilePath "KOR_KG_Seoul-Seongnam.AP.471110_TMYx.2011-2025.epw" ;
+    ibe:latitude 3.742e+01 ;
+    ibe:longitude 1.2712e+02 ;
+    ibe:timeZone "Asia/Seoul" .
+
+sb:OpticalProfile_glass_0_1000_0_1200_0_9500_0_9000 a ibe:MaterialOpticalProfile ;
+    rdfs:label "glass optical profile" ;
+    ibe:materialName "glass" ;
+    ibe:solarReflectance 1e-01 ;
+    ibe:thermalAbsorptance 9.5e-01 ;
+    ibe:transmittance 9e-01 ;
+    ibe:visibleReflectance 1.2e-01 .
+
+sb:ShadingConstruction_glass_0_1000_0_1200_0_9500_0_9000 a bem:ShadingConstruction ;
+    rdfs:label "glass shading construction" ;
+    bem:constructionName "glass_Shade_Construction_glass_0_1000_0_1200_0_9500_0_9000" .
+
+sb:TransmittanceSchedule_glass_0_1000_0_1200_0_9500_0_9000 a bem:TransmittanceSchedule ;
+    rdfs:label "glass transmittance schedule" ;
+    bem:scheduleName "glass_Trans_glass_0_1000_0_1200_0_9500_0_9000" .
+
+sb:TestBuilding a brick:Building,
+        bot:Building ;
+    rdfs:label "TestBuilding",
+        "TestBuilding"@en ;
+    bem:hasEnergyModel sb:BaselineOpenStudioModel,
+        sb:OpenStudioModel_baseline,
+        sb:OpenStudioModel_framework_context,
+        sb:OpenStudioModel_manual_context_geometry .
+

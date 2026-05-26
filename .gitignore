@@ -1,0 +1,72 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+.codex
+
+# Local editor and workspace settings
+.vscode/
+.obsidian/
+.claude/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Korean BIM society materials
+한국 BIM 학회/선행 연구/
+한국 BIM 학회/citation.md
+한국 BIM 학회/포스터.*
+trash/
+revit/SampleBuilding_v1/
+plans/
+Figures_n_Tables/ver 1/
+
+# Large BIM authoring files
+*.rvt
+*.rfa
+*.rte
+*.rft
+*.nwc
+*.nwd
+*.ifcZIP
+
+# Weather and simulation databases
+*.epw
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# OpenStudio / EnergyPlus generated outputs
+**/run/
+**/files/
+*.osw
+*.osm.bak
+out.osw
+in.osm
+data_point_out.json
+measure_attributes.json
+results.json
+eplusout.*
+epluszsz.csv
+epluspsz.csv
+eplusssz.csv
+
+# Generated comparison/result artifacts
+results/*.csv
+results/*.json
+results/*.prev.json
+
+# Large binary exports and archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
